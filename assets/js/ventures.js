@@ -49,8 +49,8 @@
         '<span class="bar"></span><span class="dot"></span>' +
         '<div class="rest" aria-hidden="true">' +
           '<span class="r-logo"><img src="' + o.logo + '" alt="" loading="lazy" decoding="async"></span>' +
-          '<p class="r-svc">' + esc(o.service || "") + "</p>" +
-          '<h3 class="r-name">' + esc(o.name) + "</h3>" +
+          '<p class="r-org">' + esc(o.name) + "</p>" +
+          '<h3 class="r-head">' + esc(o.service || "") + "</h3>" +
           '<span class="r-rule"></span>' +
           '<ul class="r-list">' + (o.svc || o.services).slice(0, 4).map(function (x) { return "<li>" + esc(x.split(":")[0]) + "</li>"; }).join("") + "</ul>" +
         "</div>" +
@@ -116,6 +116,9 @@
       var w = 0;
       orgs[i].name.split(/\s+/).forEach(function (word) { probe.textContent = word; w = Math.max(w, probe.getBoundingClientRect().width); });
       st.style.setProperty("--r", (w / 100 * 1.03).toFixed(3));
+      var ws = 0;
+      (orgs[i].service || "").split(/\s+/).forEach(function (word) { probe.textContent = word; ws = Math.max(ws, probe.getBoundingClientRect().width); });
+      st.style.setProperty("--rs", (ws / 100 * 1.03).toFixed(3));
     });
     probe.remove();
   }
@@ -137,6 +140,16 @@
       void st.offsetWidth;
       if (stacked()) {
         st.style.setProperty("--openh", Math.ceil(box.scrollHeight + 8) + "px");
+        // a closed row is as tall as the service block it holds
+        var rest = $(".rest", st), prevPos = rest.style.position, prevH = st.style.height;
+        st.classList.remove("on");
+        rest.style.position = "static";
+        st.style.height = "auto";
+        var closed = rest.offsetHeight + 30;
+        st.style.height = prevH;
+        rest.style.position = prevPos;
+        st.classList.add("on");
+        st.style.setProperty("--closedh", Math.max(76, Math.ceil(closed)) + "px");
       } else {
         // least essential pieces go first when the column is short
         var lis = $$(".svc li", st);

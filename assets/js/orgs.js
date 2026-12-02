@@ -5,7 +5,7 @@
  * strands, ecosystem map, navigation chips and footer all render from it.
  *
  * Pipeline stage
- *   service  the label under the column in the strip (the galaxy version's planet label)
+ *   service  the headline a closed column leads with (wording from the current site)
  *   bg       the clip that runs behind the closed column
  *   crop     "t" or "tb": hide labels burned into the top (and progress bars at the bottom) of a clip
  *   line, svc, stats, work  what the open column shows (taken from the galaxy version)
@@ -43,7 +43,7 @@ window.SV = {
   orgs: [
     {
       id: "skill-graphics",
-      service: "Image",
+      service: "Image & Video Editing",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "A global, AI-powered image production company helping brands, retailers, agencies and studios scale visual content.",
       svc: ["Image Post-Production", "AI Generation", "AI Fixing", "Virtual Try-On"],
@@ -69,7 +69,7 @@ window.SV = {
     {
       id: "skill-videos",
       bg: "samples/vid_event.mp4",
-      service: "Video",
+      service: "Video Editing & Post-Production",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "Video editing for social media, podcasts, events, brand campaigns, commercials and corporate content, so brands and agencies scale their video output without scaling their in-house team.",
       svc: ["Video Editing", "Color Grading", "Audio & Sound Design", "Motion Graphics & AI"],
@@ -95,7 +95,7 @@ window.SV = {
     {
       id: "mvrk",
       bg: "samples/mv2_comp.mp4",
-      service: "VFX",
+      service: "Visual Effects & Motion Graphics",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "A VFX studio delivering invisible effects for film, episodic, commercials and music videos, with work on titles like The Gentlemen, Gangs of London and Death in Paradise.",
       svc: ["Compositing", "Match Move", "Clean-up", "Rotoscope"],
@@ -121,7 +121,7 @@ window.SV = {
     {
       id: "auleek",
       bg: "samples/al_anim.mp4",
-      service: "3D",
+      service: "Architectural & Product Visualization",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "A 3D art outsourcing studio specialising in character animation and hard-surface game assets, building real-time visuals in Unreal Engine and Unity since 2015.",
       svc: ["Game Asset Modeling", "3D Character Animation", "Rigging & Mocap Cleanup", "Architectural Visualization"],
@@ -148,7 +148,7 @@ window.SV = {
     {
       id: "v2",
       bg: "samples/v2_flow.mp4",
-      service: "Software",
+      service: "Customized Software Development",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "Manual, paper-based workflows become apps, automation and AI, live today for teams at BAT Bangladesh, Unilever, Grameenphone, Robi and City Bank.",
       svc: ["CRM and workflow automation", "Recruitment automation", "AI services for telcos", "Custom software and AI"],
@@ -174,7 +174,7 @@ window.SV = {
     {
       id: "plus",
       bg: "samples/pl_ads.mp4",
-      service: "Digital Marketing",
+      service: "Search, Content & Performance Marketing",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "Your extended team for paid-ads groundwork. Plus builds and scales ad creative, sources and manages UGC creators, and runs the ad-account chores, at about 70% of the cost of hiring in-house.",
       svc: ["Ad Creative Support: new concepts and winning-ad variations", "UGC Management: creator sourcing, deals and briefs", "Paid Ad Operations: uploads, naming, pixels and A/B tests"],
