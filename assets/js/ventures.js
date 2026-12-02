@@ -174,8 +174,15 @@
   }
 
   function layout() { fitTitle(); fitNames(); sizeStages(); playOpen(); }
+  // warm every logo, still and clip once the page has loaded, so the first hover never pops
   window.addEventListener("load", function () {
     $$("video", deck).forEach(function (v) { v.preload = "auto"; });
+    $$("img", deck).forEach(function (im) {
+      im.loading = "eager";
+      var warm = new Image();
+      warm.decoding = "async";
+      warm.src = im.currentSrc || im.src;
+    });
   });
   layout();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
