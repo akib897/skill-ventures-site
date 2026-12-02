@@ -73,7 +73,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;padding:clamp(104px,15vh,150px) var(--pad) clamp(28px,4vh,44px)}
 .mark{width:clamp(54px,5.4vw,84px);height:auto;filter:drop-shadow(0 0 28px rgba(183,124,219,.6));animation:float 6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.title{margin-top:clamp(16px,2.6vh,28px);text-align:center;font:400 clamp(26px,3.9vw,62px)/1.14 var(--display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.title{margin-top:clamp(18px,4vh,48px);text-align:center;font:400 clamp(26px,3.9vw,62px)/1.14 var(--display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
 .title em{font-style:normal;background:linear-gradient(90deg,var(--violet-2),var(--violet) 45%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- deck ---------- */
@@ -245,8 +245,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* short laptop screens: keep the whole deck in view */
 @media (min-width:1101px) and (max-height:820px){
   .hero-in{padding-top:84px;padding-bottom:20px}
-  .mark{width:44px}
-  .title{margin-top:10px;font-size:min(3.4vw,46px)}
+  .title{margin-top:28px;font-size:min(3.4vw,46px)}
   .deck{margin-top:22px;min-height:380px}
   .strip{margin-top:10px}
 }
@@ -269,7 +268,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .art{top:36px;height:220px}
   .vname{display:none}
   .cap-box{opacity:1!important;transform:none!important;padding:0 20px 22px}
-  .stage:not(.on) .cap-box{bottom:auto;top:28px;padding-left:calc(var(--cut) + 34px)}
+  .stage:not(.on) .cap-box{top:0;bottom:0;justify-content:center;padding:0 48px 0 calc(var(--cut) + 8px)}
   .stage:not(.on) .logo,.stage:not(.on) .rule,.stage:not(.on) .reveal{display:none}
   .stage:not(.on) .item,.stage:not(.on) .visit{opacity:0}
   .name{font-size:min(clamp(18px,4.8vw,26px),calc((100cqw - 90px) / var(--r,8)))}

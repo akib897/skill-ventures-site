@@ -114,7 +114,6 @@
         '<div class="art" aria-hidden="true">' + (ART[o.art] || "") + "</div>" +
         '<span class="fade"></span>' +
         '<span class="bar"></span><span class="dot"></span>' +
-        '<span class="num" aria-hidden="true">' + pad(i + 1) + "</span>" +
         '<span class="vname" aria-hidden="true">' + esc(o.name) + "</span>" +
         '<div class="cap-box">' +
           '<span class="logo"><img src="' + o.logo + '" alt="" loading="lazy" decoding="async"></span>' +
@@ -133,7 +132,7 @@
     seg.type = "button";
     seg.className = "seg";
     seg.setAttribute("aria-label", "Show " + o.name);
-    seg.innerHTML = "<span>" + pad(i + 1) + " · " + esc(o.short) + "</span><i></i>";
+    seg.innerHTML = "<span>" + esc(o.service || o.short) + "</span><i></i>";
     brand(seg, o);
     strip.appendChild(seg);
   });

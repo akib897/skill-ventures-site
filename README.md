@@ -13,4 +13,4 @@ Static site, no build step. Open `index.html` or serve the folder.
 ## Adding an organization
 Append one object to `orgs` in `assets/js/orgs.js` (name, url, services, logo, colours, media).
 The organization columns and footer update from it; `art` picks the column's line animation.
-Colours marked `provisional: true` were not verified against a brand asset.
+Brand colours come from each organization's logo or website theme (AULEEK: black and white, from auleek.com).

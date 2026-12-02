@@ -5,6 +5,7 @@
  * strands, ecosystem map, navigation chips and footer all render from it.
  *
  * Pipeline stage
+ *   service  the label under the column in the strip below the columns
  *   art      which line-art animation the stage shows (see assets/js/pipeline.js)
  *   readout  the small status chip in the stage's top-right corner
  *
@@ -13,7 +14,7 @@
  *   accent  lighter tint used for text and thin lines on the dark background
  *   deep    dark tone used for the panel's background atmosphere
  *   ink     text colour that sits on top of `color` (buttons, tags)
- *   provisional: true  → colour could not be verified from a logo; replace it.
+ *   Colours are taken from each organization's logo or website theme.
  */
 window.SV = {
   group: {
@@ -38,6 +39,7 @@ window.SV = {
   orgs: [
     {
       id: "skill-graphics",
+      service: "Image Editing",
       art: "graphics",
       readout: "skillgraphics.biz",
       name: "Skill Graphics",
@@ -57,6 +59,7 @@ window.SV = {
     },
     {
       id: "skill-videos",
+      service: "Video Editing",
       art: "videos",
       readout: "skillvideos.biz",
       name: "Skill Videos",
@@ -76,6 +79,7 @@ window.SV = {
     },
     {
       id: "mvrk",
+      service: "Visual Effects",
       art: "mvrk",
       readout: "mvrk.tv",
       name: "MVRK Studios",
@@ -95,6 +99,7 @@ window.SV = {
     },
     {
       id: "auleek",
+      service: "Visualization",
       art: "auleek",
       readout: "auleek.com",
       name: "AULEEK",
@@ -106,9 +111,8 @@ window.SV = {
       services: ["Architectural & Product Visualization", "Data Analytics & Visualization"],
       logo: "logos/auleek.png",
       logoH: 58,
-      /* AULEEK's supplied mark is white only — this amber is provisional. */
-      provisional: true,
-      color: "#e8a23a", accent: "#f3c06f", deep: "#231706", ink: "#1a1205",
+      /* auleek.com theme: primary #fff, secondary #000; logo is black and white. */
+      color: "#f2f2f2", accent: "#ffffff", deep: "#141414", ink: "#000000",
       media: [
         { type: "image", src: "samples/al_viz.jpg", ratio: "480/600", alt: "Architectural visualization of a residential tower by AULEEK" },
         { type: "video", src: "samples/al_anim.mp4", poster: "samples/al_anim.jpg", ratio: "4/5", alt: "3D animation sample by AULEEK" }
@@ -116,6 +120,7 @@ window.SV = {
     },
     {
       id: "v2",
+      service: "Software",
       art: "v2",
       readout: "v2.ltd",
       name: "V2 Technologies",
@@ -135,6 +140,7 @@ window.SV = {
     },
     {
       id: "plus",
+      service: "Digital Marketing",
       art: "plus",
       readout: "plusonlinemarketing.com",
       name: "Plus Online Marketing",
