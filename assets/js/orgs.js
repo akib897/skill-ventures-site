@@ -24,8 +24,7 @@ window.SV = {
     social: [
       { label: "LinkedIn", url: "https://www.linkedin.com/company/skill-ventures/" },
       { label: "Instagram", url: "https://www.instagram.com/skillventures.sv" },
-      { label: "Facebook", url: "https://www.facebook.com/skillventures.sv" },
-      { label: "Vimeo", url: "https://vimeo.com/skillvideos" }
+      { label: "Facebook", url: "https://www.facebook.com/skillventures.sv" }
     ]
   },
 
@@ -40,14 +39,14 @@ window.SV = {
     {
       id: "skill-graphics",
       art: "graphics",
-      readout: "Clip path · AI fix",
+      readout: "skillgraphics.biz",
       name: "Skill Graphics",
       short: "Graphics",
       url: "https://skillgraphics.biz/",
       domain: "skillgraphics.biz",
       discipline: "creative",
       statement: "Image and video post-production, with AI-powered creative production built in.",
-      services: ["Image Editing", "Video Editing", "AI-Powered Creative Production"],
+      services: ["Image Editing", "Video Editing"],
       logo: "logos/skill-graphics.png",
       logoH: 54,
       color: "#783293", accent: "#c58be0", deep: "#1d0d26", ink: "#ffffff",
@@ -59,14 +58,14 @@ window.SV = {
     {
       id: "skill-videos",
       art: "videos",
-      readout: "TC 00:04:12:08",
+      readout: "skillvideos.biz",
       name: "Skill Videos",
       short: "Videos",
       url: "https://www.skillvideos.biz/",
       domain: "skillvideos.biz",
       discipline: "creative",
       statement: "Video production, editing and motion — from raw footage to ready-to-publish.",
-      services: ["Video Editing", "Post-Production", "Motion"],
+      services: ["Video Editing", "Post-Production"],
       logo: "logos/skill-videos.png",
       logoH: 76,
       color: "#d0de41", accent: "#dfe96f", deep: "#1c1f08", ink: "#14160a",
@@ -78,14 +77,14 @@ window.SV = {
     {
       id: "mvrk",
       art: "mvrk",
-      readout: "Comp · Roto",
+      readout: "mvrk.tv",
       name: "MVRK Studios",
       short: "MVRK",
       url: "https://mvrk.tv/",
       domain: "mvrk.tv",
       discipline: "creative",
       statement: "Visual effects, motion graphics and creative production for screen.",
-      services: ["Visual Effects", "Motion Graphics", "Creative Production"],
+      services: ["Visual Effects", "Motion Graphics"],
       logo: "logos/mvrk.png",
       logoH: 64,
       color: "#d22538", accent: "#ff6b78", deep: "#27090d", ink: "#ffffff",
@@ -97,14 +96,14 @@ window.SV = {
     {
       id: "auleek",
       art: "auleek",
-      readout: "Render · 3D",
+      readout: "auleek.com",
       name: "AULEEK",
       short: "AULEEK",
       url: "https://auleek.com/",
       domain: "auleek.com",
       discipline: "visual",
       statement: "Architectural and product visualization, rendered before anything is built.",
-      services: ["Architectural Visualization", "Product Visualization"],
+      services: ["Architectural & Product Visualization", "Data Analytics & Visualization"],
       logo: "logos/auleek.png",
       logoH: 58,
       /* AULEEK's supplied mark is white only — this amber is provisional. */
@@ -118,7 +117,7 @@ window.SV = {
     {
       id: "v2",
       art: "v2",
-      readout: "Build · Data",
+      readout: "v2.ltd",
       name: "V2 Technologies",
       short: "V2",
       url: "https://v2.ltd/",
@@ -137,7 +136,7 @@ window.SV = {
     {
       id: "plus",
       art: "plus",
-      readout: "SEO · Ads",
+      readout: "plusonlinemarketing.com",
       name: "Plus Online Marketing",
       short: "Plus",
       url: "https://plusonlinemarketing.com/",

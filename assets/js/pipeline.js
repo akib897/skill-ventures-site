@@ -48,7 +48,7 @@
           '<div class="v-row au"><span style="flex:6"></span><span class="k" style="flex:3"></span></div>' +
           '<span class="v-head"></span>' +
         "</div>" +
-        '<p class="a-mono v-tc"><i></i>Cutting · 4K</p>' +
+        '<p class="a-mono v-tc"><i></i>Cutting</p>' +
       "</div>",
 
     mvrk:
@@ -94,7 +94,7 @@
             '<path class="draw" style="--len:240;stroke:var(--ca)" d="M4 66 L34 58 L58 62 L86 42 L112 46 L140 22 L172 8"/>' +
           "</svg>" +
         "</div>" +
-        '<p class="a-mono" style="margin-top:8px"><i></i>Rank · Reach · Return</p>' +
+        '<p class="a-mono" style="margin-top:8px"><i></i>Ranking</p>' +
       "</div>"
   };
 
@@ -102,7 +102,6 @@
    * Stages
    * ------------------------------------------------------------------ */
   var pipe = $("#pipe");
-  if (!canHover()) { var intro = $(".intro"); if (intro) intro.textContent = "From the first pixel to the final click. Tap any of the six organizations below to see what it does."; }
   orgs.forEach(function (o, i) {
     var st = document.createElement("article");
     st.className = "stage";
@@ -121,7 +120,6 @@
         '<h2 class="name"><span class="sl t" aria-hidden="true">' + esc(o.name) + '</span><span class="sl b" aria-hidden="true">' + esc(o.name) + '</span><span class="ghost">' + esc(o.name) + "</span></h2>" +
         '<span class="rule" aria-hidden="true"></span>' +
         '<div class="reveal">' +
-          '<p class="line">' + esc(o.statement) + "</p>" +
           '<ul class="items">' + o.services.map(function (s) { return '<li class="item">' + esc(s) + "</li>"; }).join("") + "</ul>" +
           '<span class="visit" aria-hidden="true">Visit site <b>' + esc(o.domain) + " ↗</b></span>" +
         "</div>" +
@@ -222,14 +220,8 @@
   window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 150); });
 
   /* ------------------------------------------------------------------ *
-   * Footer: organizations, social, studios with local time
+   * Footer: social links, locations with local time
    * ------------------------------------------------------------------ */
-  orgs.forEach(function (o) {
-    var li = document.createElement("li");
-    li.innerHTML = '<a href="' + o.url + '" target="_blank" rel="noopener">' + esc(o.name) + "<span>" + esc(o.domain) + "</span></a>";
-    brand(li.firstChild, o);
-    $("#footOrgs").appendChild(li);
-  });
   SV.group.social.forEach(function (s) {
     var li = document.createElement("li");
     li.innerHTML = '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>";
