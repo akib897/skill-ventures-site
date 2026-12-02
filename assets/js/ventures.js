@@ -49,8 +49,8 @@
         '<span class="bar"></span><span class="dot"></span>' +
         '<div class="rest" aria-hidden="true">' +
           '<span class="r-logo"><img src="' + o.logo + '" alt="" loading="lazy" decoding="async"></span>' +
-          '<p class="r-org">' + esc(o.name) + "</p>" +
           '<h3 class="r-head">' + esc(o.service || "") + "</h3>" +
+          '<p class="r-org">' + esc(o.name) + "</p>" +
           '<span class="r-rule"></span>' +
           '<ul class="r-list">' + (o.svc || o.services).slice(0, 4).map(function (x) { return "<li>" + esc(x.split(":")[0]) + "</li>"; }).join("") + "</ul>" +
         "</div>" +
