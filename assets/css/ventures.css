@@ -164,12 +164,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .social a{display:grid;place-items:center;width:28px;height:28px;transition:transform .3s var(--ease),filter .3s}
 .social a:hover{transform:translateY(-2px);filter:brightness(1.2) drop-shadow(0 0 8px rgba(217,168,245,.45))}
 .social svg{width:21px;height:21px}
-/* quiet violet marks; each takes its brand colour on hover or keyboard focus */
-.social svg{fill:#c9a9dd;transition:fill .3s}
-.sn-linkedin:hover svg,.sn-linkedin:focus-visible svg{fill:#0a66c2}
-.sn-facebook:hover svg,.sn-facebook:focus-visible svg{fill:#1877f2}
-.sn-whatsapp:hover svg,.sn-whatsapp:focus-visible svg{fill:#25d366}
-.sn-instagram:hover svg,.sn-instagram:focus-visible svg{fill:url(#igGrad)}
+/* each mark in its own brand colour */
+.sn-linkedin svg{fill:#0a66c2}
+.sn-facebook svg{fill:#1877f2}
+.sn-whatsapp svg{fill:#25d366}
+.sn-instagram svg{fill:url(#igGrad)}
 .top-nav{gap:14px!important}
 .query{display:inline-flex;align-items:center;gap:12px;min-height:42px;padding:0 0 0 26px;margin-left:8px;color:var(--ink)!important;transition:color .3s}
 .query:hover .q-t b{color:var(--violet-2)}
