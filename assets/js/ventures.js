@@ -173,7 +173,7 @@
   function fitTitle() {
     var t = $("#title"); if (!t) return;
     if (window.innerWidth <= 640) { t.style.fontSize = ""; return; }
-    var wrap = t.parentNode, avail = wrap.clientWidth - ($("#cities").offsetWidth || 0) - 40;
+    var wrap = t.parentNode, avail = wrap.clientWidth;
     t.style.fontSize = "100px";
     var w = Math.max($(".l1", t).scrollWidth, $(".l2", t).scrollWidth);
     var size = Math.floor(100 * avail / w);
@@ -216,15 +216,8 @@
   /* ------------------------------------------------------------------ *
    * Footer: social links, locations with local time
    * ------------------------------------------------------------------ */
-  SV.group.social.forEach(function (s) {
-    var li = document.createElement("li");
-    li.innerHTML = '<a href="' + s.url + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>";
-    $("#social").appendChild(li);
-  });
+
   SV.locations.forEach(function (l) {
-    var c = document.createElement("li");
-    c.innerHTML = "<b>" + esc(l.city) + '</b><time data-tz="' + l.tz + '">--:--</time>';
-    $("#cities").appendChild(c);
     var li = document.createElement("li");
     li.innerHTML = "<strong>" + esc(l.city) + '</strong><span class="day" aria-hidden="true"><i></i></span><time data-tz="' + l.tz + '">--:--</time>' +
       "<address>" + l.address.map(esc).join(", ") + "</address>";
@@ -237,9 +230,6 @@
   })();
   function tick() {
     var now = new Date();
-    $$("#cities time").forEach(function (t) {
-      try { t.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: t.getAttribute("data-tz") }).format(now); } catch (e) {}
-    });
     $$("#clocks li").forEach(function (li) {
       var t = $("time", li);
       try {

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Skill Ventures</title>
+<meta name="description" content="How Skill Ventures collects, uses and protects personal information through skill.ventures, and the choices you have over it.">
+<link rel="canonical" href="https://skill.ventures/privacy-policy">
+<meta name="theme-color" content="#0f0713">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="preload" href="assets/fonts/audiowide-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/ventures.css">
+<style>
+  html{scroll-padding-top:110px}
+  .pp-head{position:relative;overflow:hidden;padding:clamp(140px,18vh,200px) var(--pad) clamp(48px,7vh,80px);
+    background:radial-gradient(70% 80% at 80% 0%,rgba(110,40,120,.55),transparent 70%),var(--bg);border-bottom:1px solid var(--line)}
+  .pp-head .atlas{top:40px;opacity:.7}
+  .pp-in{position:relative;max-width:1180px;margin:0 auto}
+  .pp-kicker{font:600 11px/1 var(--sans);font-stretch:125%;letter-spacing:.26em;text-transform:uppercase;color:var(--violet-2);margin:0 0 22px}
+  .pp-title{font:400 clamp(40px,7vw,96px)/1.02 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0}
+  .pp-title em{font-style:normal;background:linear-gradient(90deg,var(--violet-2),var(--violet) 50%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pp-meta{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,64px);margin-top:clamp(32px,5vh,52px);padding-top:24px;border-top:1px solid var(--line)}
+  .pp-meta dt{font:600 10px/1 var(--sans);font-stretch:125%;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin:0 0 9px}
+  .pp-meta dd{margin:0;font:400 15px/1.3 var(--display);letter-spacing:.03em}
+  .pp-meta a{color:var(--ink);border-bottom:1px solid rgba(217,168,245,.4)}
+
+  .pp-main{max-width:1180px;margin:0 auto;padding:clamp(56px,8vh,96px) var(--pad) clamp(72px,10vh,120px)}
+  .pp-grid{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:start}
+  .pp-tocwrap{position:sticky;top:110px}
+  .pp-tocwrap .lbl{display:block;margin-bottom:16px}
+  .pp-toc{position:relative;border-left:1px solid var(--line)}
+  .pp-toc a{display:flex;align-items:baseline;gap:12px;padding:11px 0 11px 20px;font-size:15px;line-height:1.35;color:var(--mute);transition:color .3s,transform .3s var(--ease)}
+  .pp-toc a span{font:400 11px/1 var(--display);color:rgba(157,142,166,.7);transition:color .3s}
+  .pp-toc a:hover{color:var(--ink);transform:translateX(3px)}
+  .pp-toc a[aria-current="true"]{color:var(--ink)}
+  .pp-toc a[aria-current="true"] span,.pp-toc a:hover span{color:var(--violet-2)}
+  .pp-bar{position:absolute;left:-1px;width:2px;background:var(--violet);box-shadow:0 0 12px var(--violet);transition:top .45s var(--ease),height .45s var(--ease)}
+
+  .pp-body{max-width:76ch}
+  .pp-lead{font-size:clamp(18px,1.45vw,21px);line-height:1.62;color:var(--ink);margin:0 0 clamp(36px,4vw,52px);padding-bottom:clamp(36px,4vw,52px);border-bottom:1px solid var(--line)}
+  .pp-sec{padding:0 0 clamp(36px,4vw,52px);margin:0 0 clamp(36px,4vw,52px);border-bottom:1px solid var(--line)}
+  .pp-sec:last-child{border-bottom:0;margin-bottom:0}
+  .pp-num{font:400 12px/1 var(--display);letter-spacing:.1em;color:var(--violet-2);margin:0 0 14px}
+  .pp-sec h2{font:400 clamp(22px,2.2vw,32px)/1.18 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 20px}
+  .pp-sec p,.pp-sec li{font-size:16.5px;line-height:1.7;color:var(--soft)}
+  .pp-sec p{margin:0 0 16px}
+  .pp-sec ul{display:grid;gap:12px;margin:0 0 18px}
+  .pp-sec li{position:relative;padding-left:22px}
+  .pp-sec li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;background:var(--violet);transform:rotate(45deg)}
+  .pp-sec strong{color:var(--ink);font-weight:600}
+  .pp-sec a{color:var(--violet-2);border-bottom:1px solid rgba(217,168,245,.35)}
+  .pp-sec a:hover{color:var(--ink)}
+  .pp-orgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 18px}
+  .pp-orgs a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:0!important;color:var(--soft)!important;font-size:14.5px;
+    background:rgba(183,124,219,.08);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:background .3s,color .3s}
+  .pp-orgs a::before{content:"";width:7px;height:7px;flex:none;background:var(--c);transform:rotate(45deg)}
+  .pp-orgs a:hover{background:rgba(183,124,219,.18);color:var(--ink)!important}
+  .pp-card{margin-top:24px;padding:24px 26px;background:linear-gradient(160deg,rgba(64,20,68,.65),rgba(22,10,27,.8));
+    clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+  .pp-card h3{font:400 15px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+  .pp-card p{margin:0 0 6px}
+
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .foot-base a{color:var(--mute)} .foot-base a:hover{color:var(--ink)}
+
+  @media (max-width:900px){
+    .pp-grid{grid-template-columns:minmax(0,1fr)}
+    .pp-tocwrap{position:relative;top:0}
+    .pp-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-left:0;gap:0 16px}
+    .pp-toc a{padding:9px 0;border-bottom:1px solid var(--line)}
+    .pp-bar{display:none}
+    .pp-orgs{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:520px){ .pp-toc{grid-template-columns:minmax(0,1fr)} }
+  @media (prefers-reduced-motion:reduce){ .rv{opacity:1;transform:none} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Skill Ventures — home">
+    <img src="assets/img/sv-mark.png" alt="" width="624" height="570">
+    <span>Skill Ventures</span>
+  </a>
+  <nav class="top-nav" aria-label="Primary">
+    <ul class="social social-top" id="socialTop" aria-label="Skill Ventures on social media"></ul>
+  </nav>
+</header>
+
+<section class="pp-head" aria-labelledby="pp-title">
+  <div class="atlas" id="atlas" aria-hidden="true">
+    <img src="assets/img/world-dots.png" alt="" width="1833" height="745">
+    <svg viewBox="0 0 1833 745" preserveAspectRatio="none"></svg>
+  </div>
+  <div class="pp-in">
+    <p class="pp-kicker">Legal</p>
+    <h1 class="pp-title" id="pp-title">Privacy <em>Policy</em></h1>
+    <dl class="pp-meta">
+      <div><dt>Effective</dt><dd>December 2, 2026</dd></div>
+      <div><dt>Data controller</dt><dd>Skill Service LTD.</dd></div>
+      <div><dt>Privacy contact</dt><dd><a href="mailto:support@skill.ventures">support@skill.ventures</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<main id="main" class="pp-main">
+  <div class="pp-grid">
+    <div class="pp-tocwrap">
+      <span class="lbl">Contents</span>
+      <nav class="pp-toc" id="toc" aria-label="Sections"><span class="pp-bar" id="tocbar" aria-hidden="true"></span></nav>
+    </div>
+
+    <div class="pp-body">
+      <p class="pp-lead rv">Skill Ventures is the group behind six specialist organizations, and this website is the front door to all of them. This policy sets out plainly what personal information we collect through skill.ventures, why we hold it, and what you can ask us to do with it.</p>
+
+      <section class="pp-sec rv" id="who-we-are">
+        <p class="pp-num">01</p>
+        <h2>Who we are</h2>
+        <p>Skill Ventures is operated by <strong>Skill Service LTD.</strong>, a company registered in Bangladesh with its head office in Dhaka. Throughout this policy, &ldquo;we&rdquo;, &ldquo;us&rdquo; and &ldquo;our&rdquo; refer to Skill Service LTD., which is the party responsible for the personal information described here.</p>
+        <p>The group also has offices in Singapore, the United Arab Emirates and the United States. This policy explains what we collect when you visit www.skill.ventures or contact the group, how that information is used and protected, and the choices you have over it.</p>
+      </section>
+
+      <section class="pp-sec rv" id="group-sites">
+        <p class="pp-num">02</p>
+        <h2>This site and the group's websites</h2>
+        <p>skill.ventures introduces the organizations in the group and links to their own websites. Each of those websites has its own privacy policy, which applies once you leave this site:</p>
+        <div class="pp-orgs" id="orgs"></div>
+        <p>When you follow one of these links, any information you give that website is handled under its own policy, not this one.</p>
+      </section>
+
+      <section class="pp-sec rv" id="information-we-collect">
+        <p class="pp-num">03</p>
+        <h2>What personal information we collect</h2>
+        <p>This website has no forms, accounts or sign-ups, so we collect very little. Depending on how you interact with us, this may include:</p>
+        <ul>
+          <li><strong>Contact details</strong> &mdash; your name, email address, company and the content of your message when you email us at support@skill.ventures or contact us on social media.</li>
+          <li><strong>Business details</strong> &mdash; information you choose to share about a project or partnership so that we can pass it to the right organization in the group.</li>
+          <li><strong>Technical data</strong> &mdash; the IP address, browser type and pages requested that our hosting provider records in standard server logs when the site is loaded.</li>
+        </ul>
+        <p>We do not ask for special categories of data (such as health, political or biometric information), and we do not knowingly collect information from children.</p>
+      </section>
+
+      <section class="pp-sec rv" id="how-we-use-it">
+        <p class="pp-num">04</p>
+        <h2>How we use your information</h2>
+        <ul>
+          <li><strong>To respond to you</strong> &mdash; replying to enquiries and introducing you to the organization in the group best placed to help.</li>
+          <li><strong>To run our business</strong> &mdash; keeping records of partnerships and correspondence, and meeting our legal obligations.</li>
+          <li><strong>To keep the site working</strong> &mdash; serving pages, preventing abuse and fixing problems.</li>
+        </ul>
+        <p>We do not sell your personal information, and we do not use it to train third-party AI models.</p>
+      </section>
+
+      <section class="pp-sec rv" id="legal-basis">
+        <p class="pp-num">05</p>
+        <h2>Our basis for processing</h2>
+        <p>We process personal information only where we have a proper reason to do so:</p>
+        <ul>
+          <li><strong>Legitimate interests</strong> &mdash; to answer enquiries, route them within the group, and keep the website secure, balanced against your privacy.</li>
+          <li><strong>Performance of a contract</strong> &mdash; where the information is needed to start or carry out work with you.</li>
+          <li><strong>Consent</strong> &mdash; where you have asked us to keep in touch. You can withdraw consent at any time.</li>
+          <li><strong>Legal obligation</strong> &mdash; to keep tax, accounting and company records for the periods the law requires.</li>
+        </ul>
+      </section>
+
+      <section class="pp-sec rv" id="cookies">
+        <p class="pp-num">06</p>
+        <h2>Cookies and tracking</h2>
+        <p>This website does not set cookies and does not use analytics or advertising trackers. Its fonts and images are served from our own hosting, so loading a page does not send your details to third-party font or analytics services.</p>
+        <p>If we add analytics or similar tools in future, we will update this section and, where required, ask for your consent first.</p>
+      </section>
+
+      <section class="pp-sec rv" id="sharing">
+        <p class="pp-num">07</p>
+        <h2>Whether we share your data</h2>
+        <p>We do not sell, rent or trade personal information. We share it only where needed:</p>
+        <ul>
+          <li><strong>Within the group</strong> &mdash; with the organization your enquiry concerns, so that it can respond to you.</li>
+          <li><strong>Hosting and email</strong> &mdash; the providers that host this website and handle our email.</li>
+          <li><strong>Professional advisers and authorities</strong> &mdash; accountants, auditors or regulators, where we are required to disclose information by law.</li>
+        </ul>
+        <p>Some of these providers and group offices operate outside Bangladesh. Where information is transferred abroad we take reasonable steps to ensure it remains protected to the standard described in this policy.</p>
+      </section>
+
+      <section class="pp-sec rv" id="security">
+        <p class="pp-num">08</p>
+        <h2>How your data is stored and protected</h2>
+        <p>The site is served over an encrypted connection (HTTPS). Correspondence and business records are kept on access-controlled company systems, limited to the staff who need them, with multi-factor authentication on administrative tools and confidentiality obligations for every employee and contractor.</p>
+        <p>No method of transmission or storage is completely secure. If a breach affects your personal information we will investigate it, take steps to contain it, and notify you and the relevant authority where we are required to do so.</p>
+      </section>
+
+      <section class="pp-sec rv" id="retention">
+        <p class="pp-num">09</p>
+        <h2>How long we keep your data</h2>
+        <ul>
+          <li><strong>Enquiries that do not lead to work</strong> &mdash; up to 24 months from your last contact with us.</li>
+          <li><strong>Contracts and accounting records</strong> &mdash; for as long as tax and company law requires, normally at least 6 years.</li>
+          <li><strong>Server logs</strong> &mdash; according to our hosting provider's retention settings, normally a few weeks.</li>
+        </ul>
+        <p>When a retention period ends, information is deleted or irreversibly anonymised.</p>
+      </section>
+
+      <section class="pp-sec rv" id="your-rights">
+        <p class="pp-num">10</p>
+        <h2>Your privacy rights</h2>
+        <p>You can ask us at any time to:</p>
+        <ul>
+          <li><strong>Access</strong> a copy of the personal information we hold about you.</li>
+          <li><strong>Correct</strong> information that is inaccurate or incomplete.</li>
+          <li><strong>Delete</strong> information we no longer have a reason to keep.</li>
+          <li><strong>Restrict or object</strong> to a particular use of your information, including direct marketing.</li>
+          <li><strong>Withdraw consent</strong> you previously gave.</li>
+          <li><strong>Receive your data</strong> in a portable, machine-readable format, or have it sent to another provider.</li>
+        </ul>
+        <p>Email <a href="mailto:support@skill.ventures">support@skill.ventures</a> with your request. We may ask you to confirm your identity, and we will respond within 30 days. Making a request is free.</p>
+      </section>
+
+      <section class="pp-sec rv" id="changes">
+        <p class="pp-num">11</p>
+        <h2>Changes and how to reach us</h2>
+        <p>We may update this policy as our services, tools or legal obligations change. The effective date at the top of the page always shows the current version, and material changes will be announced on this page.</p>
+        <div class="pp-card">
+          <h3>Privacy contact</h3>
+          <p><strong>Skill Service LTD.</strong> &mdash; Skill Ventures</p>
+          <p>House #112, Road #06, Mohakhali DOHS, Dhaka, Bangladesh</p>
+          <p><a href="mailto:support@skill.ventures">support@skill.ventures</a></p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-base lbl" style="margin-top:0;border-top:0;padding-top:0">
+    <p>© <span id="year">2026</span> Skill Ventures</p>
+    <p><a href="./">Back to Skill Ventures</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/orgs.js"></script>
+<script src="assets/js/social.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SV = window.SV, reduce = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var $ = function (s) { return document.querySelector(s); };
+  var secs = [].slice.call(document.querySelectorAll(".pp-sec"));
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // contents list from the section headings
+  var toc = $("#toc");
+  secs.forEach(function (s) {
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    a.setAttribute("data-id", s.id);
+    var num = document.createElement("span"); num.textContent = s.querySelector(".pp-num").textContent;
+    a.appendChild(num);
+    a.appendChild(document.createTextNode(s.querySelector("h2").textContent));
+    toc.appendChild(a);
+  });
+  var links = [].slice.call(toc.querySelectorAll("a")), bar = $("#tocbar");
+  function mark(id) {
+    links.forEach(function (a) {
+      var on = a.getAttribute("data-id") === id;
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      if (on) { bar.style.top = a.offsetTop + "px"; bar.style.height = a.offsetHeight + "px"; }
+    });
+  }
+  mark(secs[0].id);
+
+  // the group's organizations, from the shared data file
+  if (SV) {
+    var box = $("#orgs");
+    SV.orgs.forEach(function (o) {
+      var a = document.createElement("a");
+      a.href = o.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = o.name;
+      a.style.setProperty("--c", o.color);
+      box.appendChild(a);
+    });
+    // offices on the map
+    var atlas = $("#atlas"), svg = atlas.querySelector("svg"), W = 1833, H = 745, L = SV.locations, hub = L[0];
+    L.forEach(function (l) {
+      var p = document.createElement("span"); p.className = "pin";
+      p.style.left = l.x + "%"; p.style.top = l.y + "%"; atlas.appendChild(p);
+    });
+    L.slice(1).forEach(function (b) {
+      var x1 = hub.x / 100 * W, y1 = hub.y / 100 * H, x2 = b.x / 100 * W, y2 = b.y / 100 * H;
+      var lift = Math.min(280, Math.abs(x2 - x1) * 0.34 + 50);
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M" + x1 + " " + y1 + " Q" + (x1 + x2) / 2 + " " + (Math.min(y1, y2) - lift) + " " + x2 + " " + y2);
+      svg.appendChild(path);
+    });
+  }
+
+  var rv = [].slice.call(document.querySelectorAll(".rv"));
+  if ("IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    secs.forEach(function (s) { spy.observe(s); });
+    if (!reduce) {
+      var show = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); show.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -8% 0px" });
+      rv.forEach(function (n) { show.observe(n); });
+    } else rv.forEach(function (n) { n.classList.add("in"); });
+  } else rv.forEach(function (n) { n.classList.add("in"); });
+  window.addEventListener("resize", function () { var c = toc.querySelector('[aria-current="true"]'); if (c) mark(c.getAttribute("data-id")); });
+})();
+</script>
+</body>
+</html>
