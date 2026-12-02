@@ -42,7 +42,7 @@
     }).join("");
     var moving = o.bg ? ((o.work || []).filter(function (w) { return w.mp4 === o.bg; })[0] || { mp4: o.bg, src: o.bg.replace(".mp4", ".jpg") }) : (o.work || []).filter(function (w) { return w.mp4; })[0];
     var first = o.work && o.work[0] ? (o.work[0].after || o.work[0].src) : "";
-    var still = moving
+    var still = "", unusedStill = moving
       ? '<video class="still' + (moving.crop ? " crop-" + moving.crop : "") + '" src="' + moving.mp4 + '" poster="' + moving.src + '" muted loop playsinline preload="auto" aria-hidden="true"></video>'
       : (first ? '<img class="still" src="' + first + '" alt="" loading="lazy" decoding="async">' : "");
     st.innerHTML =

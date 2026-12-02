@@ -28,7 +28,8 @@ window.SV = {
     social: [
       { label: "LinkedIn", url: "https://www.linkedin.com/company/skill-ventures/" },
       { label: "Instagram", url: "https://www.instagram.com/skillventures.sv" },
-      { label: "Facebook", url: "https://www.facebook.com/skillventures.sv" }
+      { label: "Facebook", url: "https://www.facebook.com/skillventures.sv" },
+      { label: "WhatsApp", url: "https://wa.me/8801723099983" }
     ]
   },
 
