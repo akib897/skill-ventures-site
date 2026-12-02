@@ -16,7 +16,9 @@
     SV.group.social.forEach(function (s) {
       var li = document.createElement("li");
       li.innerHTML = '<a class="sn-' + s.label.toLowerCase() + '" href="' + s.url + '" target="_blank" rel="noopener" aria-label="' + esc(s.label) + ' (opens in a new tab)" title="' + esc(s.label) + '">' +
-        (ICON[s.label] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[s.label] + "</svg>" : esc(s.label)) + "</a>";
+        (ICON[s.label] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+          (s.label === "Instagram" ? '<defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient></defs>' : "") +
+          ICON[s.label] + "</svg>" : esc(s.label)) + "</a>";
       target.appendChild(li);
     });
   }
