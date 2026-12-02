@@ -5,7 +5,8 @@
  * strands, ecosystem map, navigation chips and footer all render from it.
  *
  * Pipeline stage
- *   service  the label under the column in the strip below the columns
+ *   service  the label under the column in the strip (the galaxy version's planet label)
+ *   line, svc, stats, work  what the open column shows (taken from the galaxy version)
  *   art      which line-art animation the stage shows (see assets/js/pipeline.js)
  *   readout  the small status chip in the stage's top-right corner
  *
@@ -39,7 +40,12 @@ window.SV = {
   orgs: [
     {
       id: "skill-graphics",
-      service: "Image Editing",
+      service: "Image",
+      /* box content, as articulated in the galaxy (Universe) version */
+      line: "A global, AI-powered image production company helping brands, retailers, agencies and studios scale visual content.",
+      svc: ["Image Post-Production", "AI Generation", "AI Fixing", "Virtual Try-On"],
+      stats: [["10,000+", "images per day"], ["3M+", "images per year"], ["1,000+", "creative professionals"]],
+      work: [{"src": "samples/s_ghost_m.jpg", "after": "samples/s_ghost.jpg", "cap": "Ghost Mannequin"}, {"src": "samples/s_ret_raw.jpg", "after": "samples/s_ret_fin.jpg", "cap": "On-Model Retouch"}, {"src": "samples/s_fix_a.jpg", "after": "samples/s_fix.jpg", "cap": "AI Fixing"}, {"src": "samples/s_tryon_g.jpg", "after": "samples/s_tryon_m.jpg", "cap": "AI Gen & Virtual Try-On"}],
       art: "graphics",
       readout: "skillgraphics.biz",
       name: "Skill Graphics",
@@ -59,7 +65,12 @@ window.SV = {
     },
     {
       id: "skill-videos",
-      service: "Video Editing",
+      service: "Video",
+      /* box content, as articulated in the galaxy (Universe) version */
+      line: "Video editing for social media, podcasts, events, brand campaigns, commercials and corporate content, so brands and agencies scale their video output without scaling their in-house team.",
+      svc: ["Video Editing", "Color Grading", "Audio & Sound Design", "Motion Graphics & AI"],
+      stats: [["Ratio", "any: 16:9 · 9:16 · 1:1 · 4:5"], ["4", "global studios"], ["Free", "test cut"]],
+      work: [{"src": "samples/vid_reels.jpg", "mp4": "samples/vid_reels.mp4", "cap": "Reels"}, {"src": "samples/vid_re.jpg", "mp4": "samples/vid_re.mp4", "cap": "Real Estate"}, {"src": "samples/vid_comm.jpg", "mp4": "samples/vid_comm.mp4", "cap": "Commercial"}, {"src": "samples/vid_event.jpg", "mp4": "samples/vid_event.mp4", "cap": "Event"}],
       art: "videos",
       readout: "skillvideos.biz",
       name: "Skill Videos",
@@ -79,7 +90,12 @@ window.SV = {
     },
     {
       id: "mvrk",
-      service: "Visual Effects",
+      service: "VFX",
+      /* box content, as articulated in the galaxy (Universe) version */
+      line: "A VFX studio delivering invisible effects for film, episodic, commercials and music videos, with work on titles like The Gentlemen, Gangs of London and Death in Paradise.",
+      svc: ["Compositing", "Match Move", "Clean-up", "Rotoscope"],
+      stats: [["Amazon", "certified vendor"], ["Disney", "trusted partner"], ["Netflix", "BBC · Sky · ITV credits"]],
+      work: [{"src": "samples/mv2_comp.jpg", "mp4": "samples/mv2_comp.mp4", "cap": "Compositing"}, {"src": "samples/mv2_mm.jpg", "mp4": "samples/mv2_mm.mp4", "cap": "Match Move"}, {"src": "samples/mv2_clean.jpg", "mp4": "samples/mv2_clean.mp4", "cap": "Clean-up"}, {"src": "samples/mv2_roto.jpg", "mp4": "samples/mv2_roto.mp4", "cap": "Rotoscope"}],
       art: "mvrk",
       readout: "mvrk.tv",
       name: "MVRK Studios",
@@ -99,7 +115,12 @@ window.SV = {
     },
     {
       id: "auleek",
-      service: "Visualization",
+      service: "3D",
+      /* box content, as articulated in the galaxy (Universe) version */
+      line: "A 3D art outsourcing studio specialising in character animation and hard-surface game assets, building real-time visuals in Unreal Engine and Unity since 2015.",
+      svc: ["Game Asset Modeling", "3D Character Animation", "Rigging & Mocap Cleanup", "Architectural Visualization"],
+      stats: [["2015", "founded"], ["20", "3D animators"], ["Tesla Note", "anime on Amazon Prime"]],
+      work: [{"src": "samples/al_game.jpg", "mp4": "samples/al_game.mp4", "cap": "Game Assets"}, {"src": "samples/al_anim.jpg", "mp4": "samples/al_anim.mp4", "cap": "3D Animation"}, {"src": "samples/al_rig.jpg", "mp4": "samples/al_rig.mp4", "cap": "Character Rigging"}, {"src": "samples/al_viz.jpg", "cap": "Architectural Visualization"}],
       art: "auleek",
       readout: "auleek.com",
       name: "AULEEK",
@@ -121,6 +142,11 @@ window.SV = {
     {
       id: "v2",
       service: "Software",
+      /* box content, as articulated in the galaxy (Universe) version */
+      line: "Manual, paper-based workflows become apps, automation and AI, live today for teams at BAT Bangladesh, Unilever, Grameenphone, Robi and City Bank.",
+      svc: ["CRM and workflow automation", "Recruitment automation", "AI services for telcos", "Custom software and AI"],
+      stats: [["158,000+", "AI verifications"], ["1,284", "fakes caught"], ["4", "live products"]],
+      work: [{"src": "samples/v2_flow.jpg", "mp4": "samples/v2_flow.mp4", "cap": "Workflow Automation"}, {"src": "samples/v2_ai.jpg", "mp4": "samples/v2_ai.mp4", "cap": "EveryAI"}, {"src": "samples/v2_hire.jpg", "mp4": "samples/v2_hire.mp4", "cap": "Recruitment Automation"}, {"src": "samples/v2_fake.jpg", "mp4": "samples/v2_fake.mp4", "cap": "Counterfeit Detection AI"}],
       art: "v2",
       readout: "v2.ltd",
       name: "V2 Technologies",
@@ -141,6 +167,11 @@ window.SV = {
     {
       id: "plus",
       service: "Digital Marketing",
+      /* box content, as articulated in the galaxy (Universe) version */
+      line: "Your extended team for paid-ads groundwork. Plus builds and scales ad creative, sources and manages UGC creators, and runs the ad-account chores, at about 70% of the cost of hiring in-house.",
+      svc: ["Ad Creative Support: new concepts and winning-ad variations", "UGC Management: creator sourcing, deals and briefs", "Paid Ad Operations: uploads, naming, pixels and A/B tests"],
+      stats: [["70%", "more affordable than in-house"], ["7 days", "to your first batch"], ["5,000+", "performance creatives"]],
+      work: [{"src": "samples/pl_ads.jpg", "mp4": "samples/pl_ads.mp4", "cap": "Ad Creative Variations"}, {"src": "samples/pl_ugc.jpg", "mp4": "samples/pl_ugc.mp4", "cap": "UGC Creators"}, {"src": "samples/pl_ops.jpg", "mp4": "samples/pl_ops.mp4", "cap": "Paid Ad Operations"}, {"src": "samples/pl_hours.jpg", "mp4": "samples/pl_hours.mp4", "cap": "Hours Saved"}],
       art: "plus",
       readout: "plusonlinemarketing.com",
       name: "Plus Online Marketing",
