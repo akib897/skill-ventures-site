@@ -24,10 +24,7 @@
   /* ------------------------------------------------------------------ *
    * Organization columns
    * ------------------------------------------------------------------ */
-  var deck = $("#deck"), strip = $("#strip");
-  var DWELL = 3200;
-  document.documentElement.style.setProperty("--dwell", DWELL + "ms");
-  strip.style.setProperty("--n", orgs.length);
+  var deck = $("#deck");
 
   orgs.forEach(function (o, i) {
     var st = document.createElement("article");
@@ -50,7 +47,13 @@
         still +
         '<span class="glow"></span><span class="fade"></span>' +
         '<span class="bar"></span><span class="dot"></span>' +
-        '<span class="vname" aria-hidden="true">' + esc(o.name) + "</span>" +
+        '<div class="rest" aria-hidden="true">' +
+          '<span class="r-logo"><img src="' + o.logo + '" alt="" loading="lazy" decoding="async"></span>' +
+          '<p class="r-svc">' + esc(o.service || "") + "</p>" +
+          '<h3 class="r-name">' + esc(o.name) + "</h3>" +
+          '<span class="r-rule"></span>' +
+          '<ul class="r-list">' + (o.svc || o.services).slice(0, 4).map(function (x) { return "<li>" + esc(x.split(":")[0]) + "</li>"; }).join("") + "</ul>" +
+        "</div>" +
         '<div class="open">' +
           '<div class="info">' +
             '<span class="logo"><img src="' + o.logo + '" alt="" loading="lazy" decoding="async"></span>' +
@@ -65,18 +68,10 @@
       "</div>" +
       '<a class="link" href="' + o.url + '" target="_blank" rel="noopener" aria-label="' + esc(o.name) + ". " + esc(o.line || "") + " Enter " + esc(o.domain) + ' (opens in a new tab)"></a>';
     deck.appendChild(st);
-
-    var seg = document.createElement("button");
-    seg.type = "button";
-    seg.className = "seg";
-    seg.setAttribute("aria-label", "Show " + o.name);
-    seg.innerHTML = "<span>" + esc(o.service || o.short) + "</span><i></i>";
-    brand(seg, o);
-    strip.appendChild(seg);
   });
-  var stages = $$(".stage", deck), segs = $$(".seg", strip);
+  var stages = $$(".stage", deck);
 
-  var cur = -1, step = 0, hovering = false, inView = true, timer = 0;
+  var cur = -1, inView = true;
   function playOpen() {
     stages.forEach(function (s) {
       var isOpen = (s.classList.contains("on") || s.matches(":hover") || s.matches(":focus-within")) && inView && !reduce;
@@ -86,45 +81,30 @@
       $$(".wm video", s).forEach(function (v) { if (isOpen) go(v); else v.pause(); });
     });
   }
-  function setIdx(i, run) {
+  function setIdx(i) {
     cur = i;
     stages.forEach(function (s, n) { s.classList.toggle("on", n === i); });
     setTimeout(playOpen, 30);
-    segs.forEach(function (s, n) {
-      s.classList.toggle("on", n === i);
-      s.classList.remove("run");
-      if (n === i && run) { void s.offsetWidth; s.classList.add("run"); }
-    });
-  }
-  function schedule() {
-    clearTimeout(timer);
-    if (reduce || hovering || !inView || stacked()) { setIdx(cur < 0 ? step : cur, false); return; }
-    setIdx(step, true);
-    timer = setTimeout(function () { step = (step + 1) % stages.length; schedule(); }, DWELL);
   }
 
-  // hovering a column pauses the cycle; leaving resumes from that column
   stages.forEach(function (st, i) {
-    st.addEventListener("pointerenter", function (e) { if (e.pointerType !== "mouse" || stacked()) return; hovering = true; step = i; clearTimeout(timer); setIdx(-1); segs[i].classList.add("on"); setTimeout(playOpen, 30); });
-    st.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse" || stacked()) return; segs[i].classList.remove("on"); });
-    $(".link", st).addEventListener("focus", function () { if (stacked()) return; hovering = true; step = i; clearTimeout(timer); setIdx(-1); segs[i].classList.add("on"); });
+    // the open column's clips play while the pointer or keyboard focus is on it
+    st.addEventListener("pointerenter", function (e) { if (e.pointerType !== "mouse" || stacked()) return; setTimeout(playOpen, 30); });
+    st.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse" || stacked()) return; setTimeout(playOpen, 30); });
+    $(".link", st).addEventListener("focus", function () { if (!stacked()) setTimeout(playOpen, 30); });
+    $(".link", st).addEventListener("blur", function () { if (!stacked()) setTimeout(playOpen, 30); });
     // touch: the first tap opens a column, a second tap visits the site
     $(".link", st).addEventListener("click", function (e) {
       if (canHover() && !stacked()) return;
       if (cur !== i) {
-        e.preventDefault(); step = i; setIdx(i, false);
+        e.preventDefault(); setIdx(i);
         if (stacked()) setTimeout(function () { st.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" }); }, 320);
       }
     });
   });
-  deck.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse" || stacked()) return; hovering = false; schedule(); });
-  deck.addEventListener("focusout", function (e) { if (!deck.contains(e.relatedTarget) && !stacked()) { hovering = false; schedule(); } });
-  segs.forEach(function (seg, i) {
-    seg.addEventListener("click", function () { step = i; hovering = false; schedule(); });
-  });
 
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v !== inView) { inView = v; schedule(); playOpen(); } }, { threshold: 0.25 }).observe(deck);
+    new IntersectionObserver(function (es) { var v = es[0].isIntersecting; if (v !== inView) { inView = v; playOpen(); } }, { threshold: 0.25 }).observe(deck);
   }
 
   // each name is sized so its longest word fits the open column
@@ -184,13 +164,11 @@
   window.addEventListener("load", function () {
     $$("video", deck).forEach(function (v) { v.preload = "auto"; });
   });
-  setIdx(0, false);
   layout();
-  schedule();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   window.addEventListener("load", layout);
   var rt;
-  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { layout(); schedule(); }, 150); });
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(layout, 150); });
 
   /* ------------------------------------------------------------------ *
    * Atlas: the four offices on the dotted world map, linked from Dhaka
