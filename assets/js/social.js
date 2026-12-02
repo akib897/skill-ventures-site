@@ -15,10 +15,10 @@
   function socialList(target) {
     SV.group.social.forEach(function (s) {
       var li = document.createElement("li");
-      li.innerHTML = '<a href="' + s.url + '" target="_blank" rel="noopener" aria-label="' + esc(s.label) + ' (opens in a new tab)" title="' + esc(s.label) + '">' +
+      li.innerHTML = '<a class="sn-' + s.label.toLowerCase() + '" href="' + s.url + '" target="_blank" rel="noopener" aria-label="' + esc(s.label) + ' (opens in a new tab)" title="' + esc(s.label) + '">' +
         (ICON[s.label] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[s.label] + "</svg>" : esc(s.label)) + "</a>";
       target.appendChild(li);
     });
   }
-  ["socialTop", "social"].forEach(function (id) { var el = document.getElementById(id); if (el) socialList(el); });
+  ["socialTop"].forEach(function (id) { var el = document.getElementById(id); if (el) socialList(el); });
 })();

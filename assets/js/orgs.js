@@ -7,6 +7,7 @@
  * Pipeline stage
  *   service  the label under the column in the strip (the galaxy version's planet label)
  *   bg       the clip that runs behind the closed column
+ *   crop     "t" or "tb": hide labels burned into the top (and progress bars at the bottom) of a clip
  *   line, svc, stats, work  what the open column shows (taken from the galaxy version)
  *   art      which line-art animation the stage shows (see assets/js/pipeline.js)
  *   readout  the small status chip in the stage's top-right corner
@@ -98,7 +99,7 @@ window.SV = {
       line: "A VFX studio delivering invisible effects for film, episodic, commercials and music videos, with work on titles like The Gentlemen, Gangs of London and Death in Paradise.",
       svc: ["Compositing", "Match Move", "Clean-up", "Rotoscope"],
       stats: [["Amazon", "certified vendor"], ["Disney", "trusted partner"], ["Netflix", "BBC · Sky · ITV credits"]],
-      work: [{"src": "samples/mv2_comp.jpg", "mp4": "samples/mv2_comp.mp4", "cap": "Compositing"}, {"src": "samples/mv2_mm.jpg", "mp4": "samples/mv2_mm.mp4", "cap": "Match Move"}, {"src": "samples/mv2_clean.jpg", "mp4": "samples/mv2_clean.mp4", "cap": "Clean-up"}, {"src": "samples/mv2_roto.jpg", "mp4": "samples/mv2_roto.mp4", "cap": "Rotoscope"}],
+      work: [{"src": "samples/mv2_comp.jpg", "mp4": "samples/mv2_comp.mp4", "crop": "tb", "cap": "Compositing"}, {"src": "samples/mv2_mm.jpg", "mp4": "samples/mv2_mm.mp4", "crop": "tb", "cap": "Match Move"}, {"src": "samples/mv2_clean.jpg", "mp4": "samples/mv2_clean.mp4", "crop": "tb", "cap": "Clean-up"}, {"src": "samples/mv2_roto.jpg", "mp4": "samples/mv2_roto.mp4", "crop": "tb", "cap": "Rotoscope"}],
       art: "mvrk",
       readout: "mvrk.tv",
       name: "MVRK Studios",
@@ -177,7 +178,7 @@ window.SV = {
       line: "Your extended team for paid-ads groundwork. Plus builds and scales ad creative, sources and manages UGC creators, and runs the ad-account chores, at about 70% of the cost of hiring in-house.",
       svc: ["Ad Creative Support: new concepts and winning-ad variations", "UGC Management: creator sourcing, deals and briefs", "Paid Ad Operations: uploads, naming, pixels and A/B tests"],
       stats: [["70%", "more affordable than in-house"], ["7 days", "to your first batch"], ["5,000+", "performance creatives"]],
-      work: [{"src": "samples/pl_ads.jpg", "mp4": "samples/pl_ads.mp4", "cap": "Ad Creative Variations"}, {"src": "samples/pl_ugc.jpg", "mp4": "samples/pl_ugc.mp4", "cap": "UGC Creators"}, {"src": "samples/pl_ops.jpg", "mp4": "samples/pl_ops.mp4", "cap": "Paid Ad Operations"}, {"src": "samples/pl_hours.jpg", "mp4": "samples/pl_hours.mp4", "cap": "Hours Saved"}],
+      work: [{"src": "samples/pl_ads.jpg", "mp4": "samples/pl_ads.mp4", "crop": "t", "cap": "Ad Creative Variations"}, {"src": "samples/pl_ugc.jpg", "mp4": "samples/pl_ugc.mp4", "crop": "t", "cap": "UGC Creators"}, {"src": "samples/pl_ops.jpg", "mp4": "samples/pl_ops.mp4", "cap": "Paid Ad Operations"}, {"src": "samples/pl_hours.jpg", "mp4": "samples/pl_hours.mp4", "cap": "Hours Saved"}],
       art: "plus",
       readout: "plusonlinemarketing.com",
       name: "Plus Online Marketing",

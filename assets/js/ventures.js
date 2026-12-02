@@ -38,12 +38,12 @@
       var media = w.mp4
         ? '<video src="' + w.mp4 + '" poster="' + w.src + '" muted loop playsinline preload="none" aria-hidden="true"></video>'
         : '<img src="' + w.src + '" alt="" loading="lazy" decoding="async">' + (w.after ? '<img class="after" src="' + w.after + '" alt="" loading="lazy" decoding="async">' : "");
-      return '<figure class="w"><span class="wm">' + media + "</span><figcaption>" + esc(w.cap) + "</figcaption></figure>";
+      return '<figure class="w"><span class="wm' + (w.crop ? " crop-" + w.crop : "") + '">' + media + "</span><figcaption>" + esc(w.cap) + "</figcaption></figure>";
     }).join("");
-    var moving = o.bg ? { mp4: o.bg, src: o.bg.replace(".mp4", ".jpg") } : (o.work || []).filter(function (w) { return w.mp4; })[0];
+    var moving = o.bg ? ((o.work || []).filter(function (w) { return w.mp4 === o.bg; })[0] || { mp4: o.bg, src: o.bg.replace(".mp4", ".jpg") }) : (o.work || []).filter(function (w) { return w.mp4; })[0];
     var first = o.work && o.work[0] ? (o.work[0].after || o.work[0].src) : "";
     var still = moving
-      ? '<video class="still" src="' + moving.mp4 + '" poster="' + moving.src + '" muted loop playsinline preload="auto" aria-hidden="true"></video>'
+      ? '<video class="still' + (moving.crop ? " crop-" + moving.crop : "") + '" src="' + moving.mp4 + '" poster="' + moving.src + '" muted loop playsinline preload="auto" aria-hidden="true"></video>'
       : (first ? '<img class="still" src="' + first + '" alt="" loading="lazy" decoding="async">' : "");
     st.innerHTML =
       '<div class="face">' +
@@ -219,27 +219,13 @@
 
   SV.locations.forEach(function (l) {
     var li = document.createElement("li");
-    li.innerHTML = "<strong>" + esc(l.city) + '</strong><span class="day" aria-hidden="true"><i></i></span><time data-tz="' + l.tz + '">--:--</time>' +
-      "<address>" + l.address.map(esc).join(", ") + "</address>";
-    $("#clocks").appendChild(li);
+    li.innerHTML = "<h4>" + esc(l.country) + "</h4><address>" + l.address.map(esc).join("<br>") + "</address>";
+    $("#offices").appendChild(li);
   });
   $("#year").textContent = new Date().getFullYear();
   (function () {
     var w = 100 / orgs.length;
     document.documentElement.style.setProperty("--spectrum", "linear-gradient(90deg," + orgs.map(function (o, i) { return o.color + " " + (i * w) + "% " + ((i + 1) * w) + "%"; }).join(",") + ")");
   })();
-  function tick() {
-    var now = new Date();
-    $$("#clocks li").forEach(function (li) {
-      var t = $("time", li);
-      try {
-        var parts = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: t.getAttribute("data-tz") }).formatToParts(now);
-        var h = +parts.filter(function (p) { return p.type === "hour"; })[0].value % 24;
-        var m = +parts.filter(function (p) { return p.type === "minute"; })[0].value;
-        t.textContent = pad(h) + ":" + pad(m);
-        $(".day i", li).style.left = ((h * 60 + m) / 1440 * 100).toFixed(2) + "%";
-      } catch (e) { t.textContent = ""; }
-    });
-  }
-  tick(); setInterval(tick, 20000);
+
 })();
