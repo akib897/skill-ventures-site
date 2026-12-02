@@ -47,22 +47,23 @@
         still +
         '<span class="glow"></span><span class="fade"></span>' +
         '<span class="bar"></span><span class="dot"></span>' +
+        '<span class="lg-fly" aria-hidden="true"><img src="' + o.logo + '" alt="" loading="lazy" decoding="async"></span>' +
         '<div class="rest" aria-hidden="true">' +
-          '<span class="r-logo"><img src="' + o.logo + '" alt="" loading="lazy" decoding="async"></span>' +
           '<h3 class="r-head">' + esc(o.service || "") + "</h3>" +
           '<p class="r-org">' + esc(o.name) + "</p>" +
           '<span class="r-rule"></span>' +
           '<ul class="r-list">' + (o.svc || o.services).slice(0, 4).map(function (x) { return "<li>" + esc(x.split(":")[0]) + "</li>"; }).join("") + "</ul>" +
         "</div>" +
         '<div class="open">' +
-          '<div class="info">' +
-            '<span class="logo"><img src="' + o.logo + '" alt="" loading="lazy" decoding="async"></span>' +
+          '<div class="info"><div class="info-top">' +
+            '<span class="logo logo-slot"><img src="' + o.logo + '" alt="" loading="lazy" decoding="async"></span>' +
             '<h2 class="name">' + esc(o.name) + "</h2>" +
             '<p class="line">' + esc(o.line || "") + "</p>" +
             '<ul class="svc">' + (o.svc || o.services).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
+            "</div><div class=\"info-bot\">" +
             '<dl class="stats">' + (o.stats || []).map(function (x) { return "<div><dt>" + esc(x[0]) + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl>" +
             '<span class="visit" aria-hidden="true">Enter site <b>→</b></span>' +
-          "</div>" +
+          "</div></div>" +
           '<div class="work"><p class="lbl">Work</p><div class="wg">' + work + "</div></div>" +
         "</div>" +
       "</div>" +
@@ -151,6 +152,17 @@
         st.classList.add("on");
         st.style.setProperty("--closedh", Math.max(76, Math.ceil(closed)) + "px");
       } else {
+        var work = $(".work", st);
+        if (work) st.style.setProperty("--panel-h", Math.ceil(work.getBoundingClientRect().height) + "px");
+        var fly = $(".lg-fly", st), slot = $(".logo-slot", st);
+        if (fly && slot) {
+          var prevT = fly.style.transform;
+          fly.style.transform = "none";
+          var fr = fly.getBoundingClientRect(), sr = slot.getBoundingClientRect();
+          st.style.setProperty("--lgx", Math.round(sr.left - fr.left) + "px");
+          st.style.setProperty("--lgy", Math.round(sr.top - fr.top) + "px");
+          fly.style.transform = prevT;
+        }
         // least essential pieces go first when the column is short
         var lis = $$(".svc li", st);
         var order = [$(".stats", st)].concat(lis.slice(2).reverse()).concat([$(".line", st)]);
