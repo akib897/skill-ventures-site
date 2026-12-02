@@ -4,6 +4,10 @@
  * To add an organization: append one object to `orgs`. The showcase, hero
  * strands, ecosystem map, navigation chips and footer all render from it.
  *
+ * Pipeline stage
+ *   art      which line-art animation the stage shows (see assets/js/pipeline.js)
+ *   readout  the small status chip in the stage's top-right corner
+ *
  * Brand colours
  *   color   primary brand colour (sampled from the organization's own logo)
  *   accent  lighter tint used for text and thin lines on the dark background
@@ -35,6 +39,8 @@ window.SV = {
   orgs: [
     {
       id: "skill-graphics",
+      art: "graphics",
+      readout: "Clip path · AI fix",
       name: "Skill Graphics",
       short: "Graphics",
       url: "https://skillgraphics.biz/",
@@ -52,6 +58,8 @@ window.SV = {
     },
     {
       id: "skill-videos",
+      art: "videos",
+      readout: "TC 00:04:12:08",
       name: "Skill Videos",
       short: "Videos",
       url: "https://www.skillvideos.biz/",
@@ -69,6 +77,8 @@ window.SV = {
     },
     {
       id: "mvrk",
+      art: "mvrk",
+      readout: "Comp · Roto",
       name: "MVRK Studios",
       short: "MVRK",
       url: "https://mvrk.tv/",
@@ -86,6 +96,8 @@ window.SV = {
     },
     {
       id: "auleek",
+      art: "auleek",
+      readout: "Render · 3D",
       name: "AULEEK",
       short: "AULEEK",
       url: "https://auleek.com/",
@@ -105,6 +117,8 @@ window.SV = {
     },
     {
       id: "v2",
+      art: "v2",
+      readout: "Build · Data",
       name: "V2 Technologies",
       short: "V2",
       url: "https://v2.ltd/",
@@ -122,6 +136,8 @@ window.SV = {
     },
     {
       id: "plus",
+      art: "plus",
+      readout: "SEO · Ads",
       name: "Plus Online Marketing",
       short: "Plus",
       url: "https://plusonlinemarketing.com/",
