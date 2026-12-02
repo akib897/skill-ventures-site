@@ -6,6 +6,7 @@
  *
  * Pipeline stage
  *   service  the label under the column in the strip (the galaxy version's planet label)
+ *   bg       the clip that runs behind the closed column
  *   line, svc, stats, work  what the open column shows (taken from the galaxy version)
  *   art      which line-art animation the stage shows (see assets/js/pipeline.js)
  *   readout  the small status chip in the stage's top-right corner
@@ -65,6 +66,7 @@ window.SV = {
     },
     {
       id: "skill-videos",
+      bg: "samples/vid_event.mp4",
       service: "Video",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "Video editing for social media, podcasts, events, brand campaigns, commercials and corporate content, so brands and agencies scale their video output without scaling their in-house team.",
@@ -90,6 +92,7 @@ window.SV = {
     },
     {
       id: "mvrk",
+      bg: "samples/mv2_comp.mp4",
       service: "VFX",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "A VFX studio delivering invisible effects for film, episodic, commercials and music videos, with work on titles like The Gentlemen, Gangs of London and Death in Paradise.",
@@ -100,7 +103,7 @@ window.SV = {
       readout: "mvrk.tv",
       name: "MVRK Studios",
       short: "MVRK",
-      url: "https://mvrk.tv/",
+      url: "https://mvrk.tv/vfx",
       domain: "mvrk.tv",
       discipline: "creative",
       statement: "Visual effects, motion graphics and creative production for screen.",
@@ -115,6 +118,7 @@ window.SV = {
     },
     {
       id: "auleek",
+      bg: "samples/al_anim.mp4",
       service: "3D",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "A 3D art outsourcing studio specialising in character animation and hard-surface game assets, building real-time visuals in Unreal Engine and Unity since 2015.",
@@ -141,6 +145,7 @@ window.SV = {
     },
     {
       id: "v2",
+      bg: "samples/v2_flow.mp4",
       service: "Software",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "Manual, paper-based workflows become apps, automation and AI, live today for teams at BAT Bangladesh, Unilever, Grameenphone, Robi and City Bank.",
@@ -166,6 +171,7 @@ window.SV = {
     },
     {
       id: "plus",
+      bg: "samples/pl_ads.mp4",
       service: "Digital Marketing",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "Your extended team for paid-ads groundwork. Plus builds and scales ad creative, sources and manages UGC creators, and runs the ad-account chores, at about 70% of the cost of hiring in-house.",

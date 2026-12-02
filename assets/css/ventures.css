@@ -68,10 +68,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @keyframes flow{to{stroke-dashoffset:-240}}
 @keyframes ping{0%{opacity:.9;transform:rotate(45deg) scale(.4)}100%{opacity:0;transform:rotate(45deg) scale(2.2)}}
 
-.hero-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;padding:clamp(104px,15vh,150px) var(--pad) clamp(28px,4vh,44px)}
+.hero-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:stretch;padding:clamp(96px,13vh,140px) var(--pad) clamp(28px,4vh,44px)}
 .mark{width:clamp(54px,5.4vw,84px);height:auto;filter:drop-shadow(0 0 28px rgba(183,124,219,.6));animation:float 6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.title{margin-top:clamp(18px,4vh,48px);text-align:center;font:400 clamp(26px,3.9vw,62px)/1.14 var(--display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.title{margin:0;font:400 clamp(26px,4.6vw,96px)/1.06 var(--display);text-transform:uppercase;letter-spacing:.005em}
+.title .l1,.title .l2{display:block;white-space:nowrap;width:max-content}
+.cities{flex:none;display:grid;grid-template-columns:repeat(2,auto);gap:12px 28px;padding:0 0 .5em 22px;border-left:1px solid var(--line)}
+.cities li{display:flex;flex-direction:column;gap:5px}
+.cities b{font:400 11px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.cities time{font:600 10px/1 var(--sans);font-stretch:125%;letter-spacing:.18em;color:var(--violet-2);font-variant-numeric:tabular-nums}
 .title em{font-style:normal;background:linear-gradient(90deg,var(--violet-2),var(--violet) 45%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- deck ---------- */
@@ -119,6 +125,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wm{position:relative;display:block;aspect-ratio:4/5;max-height:calc((var(--deck-h,520px) - 120px) / 2 - 20px);overflow:hidden;background:#0a050c;
   clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:inset 0 0 0 1px rgba(246,241,248,.14)}
 .wm img,.wm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage:hover .wm>:first-child,.stage:focus-within .wm>:first-child,.stage.on .wm>:first-child{animation:drift 6s ease-in-out infinite alternate}
+.w:nth-child(2) .wm>:first-child{animation-delay:-1.5s!important}.w:nth-child(3) .wm>:first-child{animation-delay:-3s!important}.w:nth-child(4) .wm>:first-child{animation-delay:-4.5s!important}
+@keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-3%,-2%)}}
+.still{animation:drift 9s ease-in-out infinite alternate}
 .wm .after{animation:svfade 3.2s ease-in-out infinite}
 .w:nth-child(2) .after{animation-delay:.4s}.w:nth-child(3) .after{animation-delay:.8s}.w:nth-child(4) .after{animation-delay:1.2s}
 @keyframes svfade{0%,30%{opacity:0}42%,80%{opacity:1}92%,100%{opacity:0}}
@@ -177,13 +187,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* short laptop screens: keep the whole deck in view */
 @media (min-width:1101px) and (max-height:960px){
   .hero-in{padding-top:84px;padding-bottom:16px}
-  .title{margin-top:14px;font-size:min(3.3vw,48px)}
   .deck{margin-top:26px;min-height:400px}
   .strip{margin-top:10px}
 }
 @media (min-width:1101px) and (max-height:780px){
   .hero-in{padding-top:76px}
-  .title{margin-top:6px;font-size:min(2.9vw,38px)}
   .deck{margin-top:18px}
   .strip{margin-top:8px}
   .seg{min-height:34px}
@@ -229,7 +237,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .top-nav a:not(.cta){display:none}
   .brand span{display:none}
   .hero-in{padding-left:16px;padding-right:16px}
-  .title{font-size:clamp(22px,7vw,30px)}
+  .title{font-size:clamp(24px,7.6vw,34px)}
+  .title .l1,.title .l2{display:inline;white-space:normal;width:auto}
+  .cities{display:none}
   .foot{padding-left:16px;padding-right:16px}
   .foot-grid{grid-template-columns:minmax(0,1fr)}
 }

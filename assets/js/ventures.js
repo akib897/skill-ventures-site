@@ -40,7 +40,7 @@
         : '<img src="' + w.src + '" alt="" loading="lazy" decoding="async">' + (w.after ? '<img class="after" src="' + w.after + '" alt="" loading="lazy" decoding="async">' : "");
       return '<figure class="w"><span class="wm">' + media + "</span><figcaption>" + esc(w.cap) + "</figcaption></figure>";
     }).join("");
-    var moving = (o.work || []).filter(function (w) { return w.mp4; })[0];
+    var moving = o.bg ? { mp4: o.bg, src: o.bg.replace(".mp4", ".jpg") } : (o.work || []).filter(function (w) { return w.mp4; })[0];
     var first = o.work && o.work[0] ? (o.work[0].after || o.work[0].src) : "";
     var still = moving
       ? '<video class="still" src="' + moving.mp4 + '" poster="' + moving.src + '" muted loop playsinline preload="auto" aria-hidden="true"></video>'
@@ -169,7 +169,21 @@
     });
   }
 
-  function layout() { fitNames(); sizeStages(); playOpen(); }
+  // headline: exactly two lines, sized so the longer line fills the width
+  function fitTitle() {
+    var t = $("#title"); if (!t) return;
+    if (window.innerWidth <= 640) { t.style.fontSize = ""; return; }
+    var wrap = t.parentNode, avail = wrap.clientWidth - ($("#cities").offsetWidth || 0) - 40;
+    t.style.fontSize = "100px";
+    var w = Math.max($(".l1", t).scrollWidth, $(".l2", t).scrollWidth);
+    var size = Math.floor(100 * avail / w);
+    t.style.fontSize = Math.max(22, Math.min(size, 96, window.innerHeight * 0.075)) + "px";
+  }
+
+  function layout() { fitTitle(); fitNames(); sizeStages(); playOpen(); }
+  window.addEventListener("load", function () {
+    $$("video", deck).forEach(function (v) { v.preload = "auto"; });
+  });
   setIdx(0, false);
   layout();
   schedule();
@@ -208,6 +222,9 @@
     $("#social").appendChild(li);
   });
   SV.locations.forEach(function (l) {
+    var c = document.createElement("li");
+    c.innerHTML = "<b>" + esc(l.city) + '</b><time data-tz="' + l.tz + '">--:--</time>';
+    $("#cities").appendChild(c);
     var li = document.createElement("li");
     li.innerHTML = "<strong>" + esc(l.city) + '</strong><span class="day" aria-hidden="true"><i></i></span><time data-tz="' + l.tz + '">--:--</time>' +
       "<address>" + l.address.map(esc).join(", ") + "</address>";
@@ -220,6 +237,9 @@
   })();
   function tick() {
     var now = new Date();
+    $$("#cities time").forEach(function (t) {
+      try { t.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: t.getAttribute("data-tz") }).format(now); } catch (e) {}
+    });
     $$("#clocks li").forEach(function (li) {
       var t = $("time", li);
       try {
