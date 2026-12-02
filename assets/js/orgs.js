@@ -43,7 +43,7 @@ window.SV = {
   orgs: [
     {
       id: "skill-graphics",
-      service: "Image & Video Editing",
+      service: "Image Post Production",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "A global, AI-powered image production company helping brands, retailers, agencies and studios scale visual content.",
       svc: ["Image Post-Production", "AI Generation", "AI Fixing", "Virtual Try-On"],
@@ -69,7 +69,7 @@ window.SV = {
     {
       id: "skill-videos",
       bg: "samples/vid_event.mp4",
-      service: "Video Editing & Post-Production",
+      service: "Video Post Production",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "Video editing for social media, podcasts, events, brand campaigns, commercials and corporate content, so brands and agencies scale their video output without scaling their in-house team.",
       svc: ["Video Editing", "Color Grading", "Audio & Sound Design", "Motion Graphics & AI"],
@@ -95,7 +95,7 @@ window.SV = {
     {
       id: "mvrk",
       bg: "samples/mv2_comp.mp4",
-      service: "Visual Effects & Motion Graphics",
+      service: "VFX",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "A VFX studio delivering invisible effects for film, episodic, commercials and music videos, with work on titles like The Gentlemen, Gangs of London and Death in Paradise.",
       svc: ["Compositing", "Match Move", "Clean-up", "Rotoscope"],
@@ -121,7 +121,7 @@ window.SV = {
     {
       id: "auleek",
       bg: "samples/al_anim.mp4",
-      service: "Architectural & Product Visualization",
+      service: "3D",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "A 3D art outsourcing studio specialising in character animation and hard-surface game assets, building real-time visuals in Unreal Engine and Unity since 2015.",
       svc: ["Game Asset Modeling", "3D Character Animation", "Rigging & Mocap Cleanup", "Architectural Visualization"],
@@ -148,7 +148,7 @@ window.SV = {
     {
       id: "v2",
       bg: "samples/v2_flow.mp4",
-      service: "Customized Software Development",
+      service: "Technology Solution",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "Manual, paper-based workflows become apps, automation and AI, live today for teams at BAT Bangladesh, Unilever, Grameenphone, Robi and City Bank.",
       svc: ["CRM and workflow automation", "Recruitment automation", "AI services for telcos", "Custom software and AI"],
@@ -174,7 +174,7 @@ window.SV = {
     {
       id: "plus",
       bg: "samples/pl_ads.mp4",
-      service: "Search, Content & Performance Marketing",
+      service: "Digital Marketing",
       /* box content, as articulated in the galaxy (Universe) version */
       line: "Your extended team for paid-ads groundwork. Plus builds and scales ad creative, sources and manages UGC creators, and runs the ad-account chores, at about 70% of the cost of hiring in-house.",
       svc: ["Ad Creative Support: new concepts and winning-ad variations", "UGC Management: creator sourcing, deals and briefs", "Paid Ad Operations: uploads, naming, pixels and A/B tests"],
