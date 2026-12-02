@@ -40,10 +40,14 @@
         : '<img src="' + w.src + '" alt="" loading="lazy" decoding="async">' + (w.after ? '<img class="after" src="' + w.after + '" alt="" loading="lazy" decoding="async">' : "");
       return '<figure class="w"><span class="wm">' + media + "</span><figcaption>" + esc(w.cap) + "</figcaption></figure>";
     }).join("");
+    var moving = (o.work || []).filter(function (w) { return w.mp4; })[0];
     var first = o.work && o.work[0] ? (o.work[0].after || o.work[0].src) : "";
+    var still = moving
+      ? '<video class="still" src="' + moving.mp4 + '" poster="' + moving.src + '" muted loop playsinline preload="auto" aria-hidden="true"></video>'
+      : (first ? '<img class="still" src="' + first + '" alt="" loading="lazy" decoding="async">' : "");
     st.innerHTML =
       '<div class="face">' +
-        (first ? '<img class="still" src="' + first + '" alt="" loading="lazy" decoding="async">' : "") +
+        still +
         '<span class="glow"></span><span class="fade"></span>' +
         '<span class="bar"></span><span class="dot"></span>' +
         '<span class="vname" aria-hidden="true">' + esc(o.name) + "</span>" +
@@ -76,7 +80,10 @@
   function playOpen() {
     stages.forEach(function (s) {
       var isOpen = (s.classList.contains("on") || s.matches(":hover") || s.matches(":focus-within")) && inView && !reduce;
-      $$("video", s).forEach(function (v) { if (isOpen) { v.preload = "auto"; var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); });
+      var go = function (v) { v.preload = "auto"; var p = v.play(); if (p) p.catch(function () {}); };
+      // the footage behind each column keeps running; the work grid runs while its column is open
+      $$("video.still", s).forEach(function (v) { if (inView && !reduce) go(v); else v.pause(); });
+      $$(".wm video", s).forEach(function (v) { if (isOpen) go(v); else v.pause(); });
     });
   }
   function setIdx(i, run) {
