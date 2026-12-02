@@ -6,7 +6,7 @@
 <title>Skill Ventures</title>
 <meta name="description" content="Skill Ventures is a group of six specialist organizations: Skill Graphics, Skill Videos, MVRK Studios, AULEEK, V2 Technologies and Plus Online Marketing — from image editing and video to VFX, visualization, software and digital growth.">
 <link rel="canonical" href="https://skill.ventures/">
-<meta name="theme-color" content="#1d2123">
+<meta name="theme-color" content="#0f0713">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Skill Ventures">
 <meta property="og:title" content="Skill Ventures">
@@ -14,38 +14,40 @@
 <meta property="og:url" content="https://skill.ventures/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/pipeline.css">
+<link rel="preload" href="assets/fonts/audiowide-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/ventures.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Skill Ventures","url":"https://skill.ventures/","email":"support@skill.ventures","sameAs":["https://www.linkedin.com/company/skill-ventures/","https://www.instagram.com/skillventures.sv","https://www.facebook.com/skillventures.sv"],"subOrganization":[{"@type":"Organization","name":"Skill Graphics","url":"https://skillgraphics.biz/"},{"@type":"Organization","name":"Skill Videos","url":"https://www.skillvideos.biz/"},{"@type":"Organization","name":"MVRK Studios","url":"https://mvrk.tv/"},{"@type":"Organization","name":"AULEEK","url":"https://auleek.com/"},{"@type":"Organization","name":"V2 Technologies","url":"https://v2.ltd/"},{"@type":"Organization","name":"Plus Online Marketing","url":"https://plusonlinemarketing.com/"}]}
 </script>
 </head>
 <body>
-<a class="skip" href="#pipe">Skip to the organizations</a>
+<a class="skip" href="#deck">Skip to the organizations</a>
 
 <header class="top">
   <a class="brand" href="#" aria-label="Skill Ventures — home">
     <img src="assets/img/sv-mark.png" alt="" width="624" height="570">
-    <span>Skill<br>Ventures</span>
+    <span>Skill Ventures</span>
   </a>
   <nav class="top-nav" aria-label="Primary">
-    <a href="#pipe">Organizations</a>
-    <a href="#studios">Locations</a>
-    <a class="btn" href="#contact">Get in touch</a>
+    <a href="#deck">Organizations</a>
+    <a href="#locations">Locations</a>
+    <a class="cta" href="#contact">Keep connected</a>
   </nav>
 </header>
 
 <main>
   <section class="hero" aria-labelledby="title">
-    <div class="signal" aria-hidden="true">
-      <canvas id="signal"></canvas>
-      <span class="vignette"></span>
+    <div class="atlas" id="atlas" aria-hidden="true">
+      <img src="assets/img/world-dots.png" alt="" width="1833" height="745">
+      <svg viewBox="0 0 1833 745" preserveAspectRatio="none"></svg>
     </div>
 
     <div class="hero-in">
-      <h1 class="title cue" id="title">Your global partner in a<br>dynamic digital landscape.</h1>
+      <img class="mark" src="assets/img/sv-mark.png" alt="" width="624" height="570">
+      <h1 class="title" id="title">Your global partner in a <em>dynamic digital landscape.</em></h1>
 
-      <div class="pipe cue" id="pipe" role="list" aria-label="Skill Ventures organizations"></div>
+      <div class="deck" id="deck" role="list" aria-label="Skill Ventures organizations"></div>
+      <div class="strip" id="strip" aria-label="Organizations"></div>
 
       <noscript>
         <ul class="noscript">
@@ -64,28 +66,24 @@
 <footer class="foot" id="contact">
   <div class="foot-grid">
     <div class="foot-id">
-      <img src="assets/img/sv-mark.png" alt="" width="624" height="570" loading="lazy">
-      <p class="foot-word">Skill Ventures</p>
+      <img src="assets/img/sv-logo-white.png" alt="Skill Ventures" width="361" height="246" loading="lazy">
     </div>
-
     <div>
-      <h3 class="cap">Keep Connected</h3>
+      <h3>Keep Connected</h3>
       <ul class="social" id="social"></ul>
       <a class="foot-mail" href="mailto:support@skill.ventures">support@skill.ventures <span aria-hidden="true">↗</span></a>
     </div>
-
-    <div id="studios">
-      <h3 class="cap">Locations</h3>
+    <div id="locations">
+      <h3>Locations</h3>
       <ul class="clocks" id="clocks"></ul>
     </div>
   </div>
-
-  <div class="foot-base">
+  <div class="foot-base lbl">
     <p>© <span id="year">2026</span> Skill Ventures</p>
   </div>
 </footer>
 
 <script src="assets/js/orgs.js"></script>
-<script src="assets/js/pipeline.js"></script>
+<script src="assets/js/ventures.js"></script>
 </body>
 </html>
