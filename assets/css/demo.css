@@ -13,7 +13,7 @@ body{background:#f5f4f7}
   radial-gradient(90% 70% at 100% 0%,rgba(183,124,219,.09) 0%,transparent 62%),linear-gradient(180deg,#f5f4f7 0%,#eae8ee 100%)}
 .atlas>img{opacity:.13;filter:invert(1) hue-rotate(180deg) saturate(.55)}
 .atlas path{stroke:#7b3fa0;opacity:.45}.atlas .pin::before{background:#7b3fa0;box-shadow:none}.atlas .pin::after{border-color:#7b3fa066}
-.brand img{filter:none}.brand span{color:#1b1020;font:600 15px/1 var(--display);letter-spacing:.16em}
+.brand img{filter:brightness(0)}.brand span{color:#1b1020;font:600 15px/1 var(--display);letter-spacing:.16em}
 .top-nav a{color:#4b3a55}.top-nav a:hover{color:#1b1020}.q-t b{font-family:var(--display)}.q-t small{color:#4b3a55}.query svg{color:#7b3fa0}
 .query:hover .q-t b{color:#7b3fa0}
 .title{font-family:var(--display);font-weight:500;letter-spacing:-.025em;text-transform:none;line-height:1}
