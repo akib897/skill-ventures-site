@@ -47,6 +47,9 @@ body{background:#f5f4f7}
 .reel .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
 .reel .slide.is-on{opacity:1}
 .reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* hide a clip's burned-in title by sliding it up, not zooming, so nothing is cut at the sides */
+.reel video.crop-t{top:-14.3%!important;height:100%!important}
+.reel video.crop-tb{top:-13%!important;height:100%!important}
 .reel .zoom{transform:scale(1.22);transform-origin:50% 12%}
 .reel .ba{animation:reelwipe 4.5s ease-in-out infinite alternate}
 .reel .edge{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8);animation:reeledge 4.5s ease-in-out infinite alternate}
