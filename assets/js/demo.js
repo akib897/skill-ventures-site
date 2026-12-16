@@ -1,47 +1,86 @@
-/* Skill Ventures — puts one piece of each organization's work behind its column. */
+/* Skill Ventures — each column plays its organization's work, one sample after another. */
 (function () {
   "use strict";
   var SV = window.SV; if (!SV) return;
-  // the sample that reads best against each column (index into work[])
-  var PICK = { "skill-graphics": 0, "skill-videos": 2, "mvrk": 2, "auleek": 1, "v2": 3, "plus": 1 };
+  // the sample each column starts with (index into work[]); the rest follow in order
+  var FIRST = { "skill-graphics": 0, "skill-videos": 2, "mvrk": 2, "auleek": 1, "v2": 3, "plus": 1 };
   // clips whose own captions sit low in the frame are framed a little tighter
-  var TIGHT = { "v2": 1, "plus": 1 };
+  var TIGHT = { "samples/v2_fake.mp4": 1, "samples/pl_ugc.mp4": 1 };
+  var HOLD = 5200, STAGGER = 850;          // ms each sample stays up; offset between columns
   var reduce = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
   var wide = window.matchMedia("(min-width:1101px)");
-  var stages = [].slice.call(document.querySelectorAll("#deck > .stage"));
-  var vids = [];
+  var deck = document.getElementById("deck");
+  var stages = [].slice.call(deck.querySelectorAll(":scope > .stage"));
+  var reels = [];
 
-  stages.forEach(function (st, i) {
-    var o = SV.orgs[i]; if (!o || !o.work) return;
-    var w = o.work[PICK[o.id] != null ? PICK[o.id] : 0] || o.work[0];
-    var r = document.createElement("div");
-    r.className = "reel"; r.setAttribute("aria-hidden", "true");
+  function slide(o, w) {
+    var el = document.createElement("div");
+    el.className = "slide";
     if (w.after) {
-      r.innerHTML = '<img src="' + w.src + '" alt="" decoding="async"><img class="ba" src="' + w.after + '" alt="" decoding="async"><span class="edge"></span>';
+      el.innerHTML = '<img src="' + w.src + '" alt="" decoding="async"><img class="ba" src="' + w.after + '" alt="" decoding="async"><span class="edge"></span>';
     } else if (w.mp4) {
       var v = document.createElement("video");
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
-      v.setAttribute("muted", ""); v.poster = w.src; v.src = w.mp4;
-      v.className = (w.crop ? "crop-" + w.crop : "") + (TIGHT[o.id] ? " zoom" : "");
-      r.appendChild(v); vids.push(v);
+      v.setAttribute("muted", ""); v.poster = w.src; v.dataset.src = w.mp4;
+      v.className = (w.crop ? "crop-" + w.crop : "") + (TIGHT[w.mp4] ? " zoom" : "");
+      el.appendChild(v);
     } else {
-      r.innerHTML = '<img src="' + w.src + '" alt="" decoding="async">';
+      el.innerHTML = '<img src="' + w.src + '" alt="" decoding="async">';
     }
+    return el;
+  }
+  function vidOf(el) { return el && el.querySelector("video"); }
+  function load(el) { var v = vidOf(el); if (v && !v.src) { v.src = v.dataset.src; v.preload = "auto"; } }
+
+  stages.forEach(function (st, i) {
+    var o = SV.orgs[i]; if (!o || !o.work || !o.work.length) return;
+    var f = FIRST[o.id] || 0;
+    var order = o.work.slice(f).concat(o.work.slice(0, f));
+    var r = document.createElement("div");
+    r.className = "reel"; r.setAttribute("aria-hidden", "true");
+    var slides = order.map(function (w) { var el = slide(o, w); r.appendChild(el); return el; });
+    slides[0].classList.add("is-on");
+    load(slides[0]); load(slides[1]);
     var face = st.querySelector(".face");
     face.insertBefore(r, face.querySelector(".fade"));
+    reels.push({ st: st, slides: slides, at: 0, timer: 0, idx: i });
   });
 
-  // clips run only while the deck is on screen, on wide layouts, without reduced motion
   var inView = true;
+  function running() { return inView && wide.matches && !reduce && !document.hidden; }
+  function playCur(R) {
+    R.slides.forEach(function (el, n) {
+      var v = vidOf(el); if (!v) return;
+      if (n === R.at && running()) { load(el); var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+    });
+  }
+  function next(R) {
+    // an open column hides its reel, so it holds still until it closes
+    if (!R.st.classList.contains("on") && !R.st.matches(":hover")) {
+      var prev = R.slides[R.at];
+      R.at = (R.at + 1) % R.slides.length;
+      var cur = R.slides[R.at], v = vidOf(cur);
+      load(cur);
+      if (v) { try { v.currentTime = 0; } catch (e) {} }
+      cur.classList.add("is-on");
+      prev.classList.remove("is-on");
+      load(R.slides[(R.at + 1) % R.slides.length]);   // warm the one after
+      playCur(R);
+      setTimeout(function () { var pv = vidOf(prev); if (pv && !prev.classList.contains("is-on")) pv.pause(); }, 900);
+    }
+    R.timer = setTimeout(function () { next(R); }, HOLD);
+  }
   function sync() {
-    var run = inView && wide.matches && !reduce;
-    vids.forEach(function (v) {
-      if (run) { v.preload = "auto"; var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+    reels.forEach(function (R) {
+      clearTimeout(R.timer);
+      playCur(R);
+      if (running() && R.slides.length > 1) R.timer = setTimeout(function () { next(R); }, HOLD + R.idx * STAGGER);
     });
   }
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(document.getElementById("deck"));
+    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(deck);
   }
+  document.addEventListener("visibilitychange", sync);
   if (wide.addEventListener) wide.addEventListener("change", sync);
   sync();
 })();
