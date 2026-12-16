@@ -65,6 +65,20 @@ body{background:#f5f4f7}
   .deck:focus-within>.stage:not(:focus-within) .r-org,.deck:focus-within>.stage:not(:focus-within) .r-rule,.deck:focus-within>.stage:not(:focus-within) .r-list{opacity:0}
 }
 /* tablets and phones keep the compact rows; no background footage */
+/* hover intent: on desktop the open column follows .on (set by demo.js), not raw :hover */
+@media (min-width:1101px){
+  .deck.intent>.stage:hover:not(.on){flex:1 1 0;background:linear-gradient(180deg,rgba(183,124,219,.32),rgba(183,124,219,.08) 55%,rgba(183,124,219,.2))}
+  .deck.intent>.stage:hover:not(.on) .glow{opacity:.5}
+  .deck.intent>.stage:hover:not(.on) .rest{opacity:1;transform:none;transition-delay:.2s}
+  .deck.intent>.stage:hover:not(.on) .open{opacity:0;visibility:hidden;transition:opacity .26s ease,visibility 0s .26s}
+  .deck.intent>.stage:hover:not(.on) .lg-fly{transform:none}
+  .deck.intent>.stage:hover:not(.on) .reel{opacity:1}
+  .deck.intent>.stage{opacity:1;filter:none}
+  .deck.intent.has-on>.stage:not(.on){opacity:.82}
+  .deck.intent>.stage:hover:not(.on) .r-org,.deck.intent>.stage:hover:not(.on) .r-rule,.deck.intent>.stage:hover:not(.on) .r-list{opacity:1}
+  .deck.intent.has-on>.stage:not(.on) .r-org,.deck.intent.has-on>.stage:not(.on) .r-rule,.deck.intent.has-on>.stage:not(.on) .r-list{opacity:0}
+  .deck.intent:not(.has-on)>.stage .r-org,.deck.intent:not(.has-on)>.stage .r-rule,.deck.intent:not(.has-on)>.stage .r-list{opacity:1}
+}
 @media (max-width:1100px){
   .reel{display:none}
   .reel~.fade{display:block}
