@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Skill Ventures — light theme with full-column work footage (demo)
+   Loaded after ventures.css; only overrides.
+   ========================================================================== */
+@font-face{font-family:"Space Grotesk";font-style:normal;font-display:swap;font-weight:300 700;src:url(../fonts/space-grotesk-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2")}
+
+:root{--bg:#f5f4f7;--bg-2:#eae8ee;--ink:#1b1020;--soft:#4b3a55;--mute:#7b6a86;--line:rgba(64,20,68,.16);
+  --display:"Space Grotesk",system-ui,sans-serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.33,1,.68,1);--logo-top:clamp(40px,5vh,58px)}
+body{background:#f5f4f7}
+.hero{background:radial-gradient(120% 80% at 12% -10%,rgba(123,63,160,.11) 0%,transparent 60%),
+  radial-gradient(90% 70% at 100% 0%,rgba(183,124,219,.09) 0%,transparent 62%),linear-gradient(180deg,#f5f4f7 0%,#eae8ee 100%)}
+.atlas>img{opacity:.13;filter:invert(1) hue-rotate(180deg) saturate(.55)}
+.atlas path{stroke:#7b3fa0;opacity:.45}.atlas .pin::before{background:#7b3fa0;box-shadow:none}.atlas .pin::after{border-color:#7b3fa066}
+.brand img{filter:none}.brand span{color:#1b1020;font:600 15px/1 var(--display);letter-spacing:.16em}
+.top-nav a{color:#4b3a55}.top-nav a:hover{color:#1b1020}.q-t b{font-family:var(--display)}.q-t small{color:#4b3a55}.query svg{color:#7b3fa0}
+.query:hover .q-t b{color:#7b3fa0}
+.title{font-family:var(--display);font-weight:500;letter-spacing:-.025em;text-transform:none;line-height:1}
+.title em{background:linear-gradient(90deg,#7b3fa0,#a855c9 55%,#1b1020 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.skip{background:#1b1020;color:#fff}
+:focus-visible{outline-color:#7b3fa0}
+
+/* columns: mid-tone brand colour instead of near-black */
+.stage{transition:flex .8s var(--ease),opacity .45s ease,filter .45s ease,background .5s ease}
+.face{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,#3a3040) 0%,color-mix(in srgb,var(--c) 18%,#2b2431) 58%,#241e29 100%)}
+.fade{background:linear-gradient(to top,rgba(30,24,34,.82) 0%,rgba(30,24,34,.4) 45%,rgba(30,24,34,.1) 100%)}
+.still{display:none}
+.glow{opacity:.5}.bar{transform:scaleX(1);height:2px;opacity:.8}
+.deck:hover>.stage:not(:hover),.deck:focus-within>.stage:not(:focus-within){opacity:.82;filter:none}
+.r-head,.name{font-family:var(--display);color:#f6f1f8;letter-spacing:-.01em;text-transform:none;font-weight:500}
+.r-head{font-size:min(clamp(16px,1.3vw,22px),calc((100cqw - 34px) / var(--rs,10) * 1.12))}
+.r-org{font-stretch:normal}
+.r-list li,.w figcaption{color:#ded3e4}.line,.svc li{color:#efe8f3}.stats dt{font-family:var(--display)}.stats dd{color:#a897b2;font-stretch:normal}
+.visit{font-stretch:normal}
+.offices h4{font-family:var(--display);color:#1b1020;letter-spacing:0;text-transform:none;font-size:19px}
+.offices h4::after{background:#7b3fa0;box-shadow:none}.offices address{color:#7b6a86}
+.foot{background:linear-gradient(180deg,#eae8ee,#f5f4f7)}
+.foot-base a{color:#7b6a86}.foot-base a:hover{color:#1b1020}
+.lbl{font-stretch:normal}
+
+/* full-column footage: the clip keeps its own 4:5 shape across the column,
+   below a clean band for the logo, and fades into the column colour */
+.reel{position:absolute;left:0;right:0;top:calc(var(--logo-top) + 22px);aspect-ratio:4/5;z-index:0;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 58%,transparent 94%);mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 58%,transparent 94%);
+  transition:opacity .35s ease}
+.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .zoom{transform:scale(1.22);transform-origin:50% 12%}
+.reel .ba{animation:reelwipe 4.5s ease-in-out infinite alternate}
+.reel .edge{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8);animation:reeledge 4.5s ease-in-out infinite alternate}
+@keyframes reelwipe{from{clip-path:inset(0 78% 0 0)}to{clip-path:inset(0 10% 0 0)}}
+@keyframes reeledge{from{left:22%}to{left:90%}}
+.reel~.fade{display:none}
+.r-head{text-shadow:0 2px 12px rgba(0,0,0,.6)}
+
+@media (min-width:1101px){
+  .rest{justify-content:flex-start}
+  /* service title sits on the soft lower edge of the clip */
+  .r-head{margin:calc(var(--logo-top) + 22px + 100cqw * 1.07 - clamp(40px,5vh,58px)) 0 0}
+  .r-org{margin-top:auto}
+  .stage:hover .reel,.stage:focus-within .reel,.stage.on .reel{opacity:0}
+  /* squeezed neighbours keep just the footage, title and company */
+  .r-org,.r-rule,.r-list{transition:opacity .3s ease}
+  .deck:hover>.stage:not(:hover) .r-org,.deck:hover>.stage:not(:hover) .r-rule,.deck:hover>.stage:not(:hover) .r-list,
+  .deck:focus-within>.stage:not(:focus-within) .r-org,.deck:focus-within>.stage:not(:focus-within) .r-rule,.deck:focus-within>.stage:not(:focus-within) .r-list{opacity:0}
+}
+/* tablets and phones keep the compact rows; no background footage */
+@media (max-width:1100px){
+  .reel{display:none}
+  .reel~.fade{display:block}
+  .stage:hover:not(.on){background:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .reel .ba{clip-path:inset(0 10% 0 0)}
+  .reel .edge{left:90%}
+}
