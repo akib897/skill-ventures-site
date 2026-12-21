@@ -63,7 +63,12 @@ body{background:#f5f4f7}
   /* service title sits on the soft lower edge of the clip */
   .r-head{margin:calc(var(--logo-top) + 22px + 100cqw * 1.07 - clamp(40px,5vh,58px)) 0 0}
   .r-org{margin-top:auto}
-  .stage:hover .reel,.stage:focus-within .reel,.stage.on .reel{opacity:0}
+  /* smooth switching: the opening column hides its clip at once; a closing column brings its
+     clip and title back only once it has nearly finished shrinking (flex runs .7s), so nothing
+     appears oversized or slides while the width changes */
+  .reel{transition:opacity .45s ease .5s}
+  .stage:hover .reel,.stage:focus-within .reel,.stage.on .reel{opacity:0;transition:opacity .16s ease}
+  .stage:not(:hover):not(:focus-within):not(.on) .rest{transition-delay:.45s}
   /* squeezed neighbours keep just the footage, title and company */
   .r-org,.r-rule,.r-list{transition:opacity .3s ease}
   .deck:hover>.stage:not(:hover) .r-org,.deck:hover>.stage:not(:hover) .r-rule,.deck:hover>.stage:not(:hover) .r-list,
@@ -74,7 +79,8 @@ body{background:#f5f4f7}
 @media (min-width:1101px){
   .deck.intent>.stage:hover:not(.on){flex:1 1 0;background:linear-gradient(180deg,rgba(183,124,219,.32),rgba(183,124,219,.08) 55%,rgba(183,124,219,.2))}
   .deck.intent>.stage:hover:not(.on) .glow{opacity:.5}
-  .deck.intent>.stage:hover:not(.on) .rest{opacity:1;transform:none;transition-delay:.2s}
+  .deck.intent>.stage:hover:not(.on) .rest{opacity:1;transform:none;transition-delay:.45s}
+  .deck.intent>.stage:hover:not(.on) .reel{transition:opacity .45s ease .5s}
   .deck.intent>.stage:hover:not(.on) .open{opacity:0;visibility:hidden;transition:opacity .26s ease,visibility 0s .26s}
   .deck.intent>.stage:hover:not(.on) .lg-fly{transform:none}
   .deck.intent>.stage:hover:not(.on) .reel{opacity:1}
