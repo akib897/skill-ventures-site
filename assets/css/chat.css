@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Skill Ventures — chat assistant (button + window). Light theme.
+   The button stays hidden until the chatbot server answers (see chat.js).
+   ========================================================================== */
+.svc-btn,.svc-win{--c-ink:#1b1020;--c-soft:#4b3a55;--c-mute:#7b6a86;--c-line:rgba(64,20,68,.14);--c-acc:#7b3fa0;--c-bg:#fbfafc;--c-bub:#efedf2;
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box}
+.svc-btn *,.svc-win *{box-sizing:border-box}
+
+/* launcher */
+.svc-btn{position:fixed;right:clamp(12px,1.4vw,20px);bottom:clamp(12px,1.4vw,20px);z-index:60;display:inline-flex;align-items:center;gap:0;
+  height:52px;padding:0 8px;border:0;border-radius:999px;background:var(--c-ink);color:#fff;cursor:pointer;white-space:nowrap;
+  font:600 15px/1 "Space Grotesk",system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 10px 30px rgba(27,16,32,.28),0 2px 6px rgba(27,16,32,.18);
+  opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s cubic-bezier(.33,1,.68,1),background .25s}
+.svc-btn.is-ready{opacity:1;transform:none}
+.svc-btn:hover{background:#2d1a36}
+.svc-btn:focus-visible{outline:2px solid var(--c-acc);outline-offset:3px}
+.svc-btn .svc-dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a855c9,#7b3fa0)}
+.svc-btn .svc-dot svg{width:18px;height:18px;fill:#fff}
+/* the label shows for a few seconds, then the button shrinks to its icon; hover or focus opens it again */
+.svc-btn .svc-lbl{display:inline-block;overflow:hidden;max-width:200px;padding:0 12px 0 10px;transition:max-width .45s cubic-bezier(.33,1,.68,1),padding .45s cubic-bezier(.33,1,.68,1),opacity .3s}
+.svc-btn.is-mini .svc-lbl{max-width:0;padding:0;opacity:0}
+.svc-btn.is-mini:hover .svc-lbl,.svc-btn.is-mini:focus-visible .svc-lbl{max-width:200px;padding:0 12px 0 10px;opacity:1}
+.svc-btn[aria-expanded="true"]{opacity:0;pointer-events:none;transform:translateY(12px)}
+
+/* window */
+.svc-win{position:fixed;right:clamp(14px,2.2vw,28px);bottom:clamp(14px,2.2vw,28px);z-index:61;width:min(400px,calc(100vw - 28px));
+  height:min(620px,calc(100vh - 28px));height:min(620px,calc(100dvh - 28px));display:flex;flex-direction:column;overflow:hidden;
+  background:var(--c-bg);color:var(--c-ink);border:1px solid var(--c-line);border-radius:18px;
+  box-shadow:0 24px 60px rgba(27,16,32,.25),0 4px 14px rgba(27,16,32,.12);
+  opacity:0;transform:translateY(16px) scale(.98);transform-origin:100% 100%;pointer-events:none;visibility:hidden;
+  transition:opacity .3s ease,transform .35s cubic-bezier(.33,1,.68,1),visibility 0s linear .35s}
+.svc-win.is-open{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .3s ease,transform .35s cubic-bezier(.33,1,.68,1),visibility 0s}
+
+.svc-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;border-bottom:1px solid var(--c-line);background:#fff}
+.svc-head img{width:34px;height:auto;flex:none}
+.svc-head .t{flex:1;min-width:0}
+.svc-head b{display:block;font:600 16px/1.2 "Space Grotesk",system-ui,sans-serif}
+.svc-head small{display:block;margin-top:2px;font-size:12.5px;color:var(--c-mute)}
+.svc-x{flex:none;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--c-soft);cursor:pointer;display:grid;place-items:center}
+.svc-x:hover{background:var(--c-bub);color:var(--c-ink)}
+.svc-x svg{width:18px;height:18px}
+
+.svc-log{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;scrollbar-width:thin}
+.svc-m{max-width:86%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.svc-m.bot{align-self:flex-start;background:var(--c-bub);border-bottom-left-radius:4px}
+.svc-m.me{align-self:flex-end;background:var(--c-ink);color:#fff;border-bottom-right-radius:4px}
+.svc-m a{color:var(--c-acc);text-decoration:underline;text-underline-offset:2px}
+.svc-m.me a{color:#e5c9f2}
+.svc-m img{display:block;max-width:160px;max-height:160px;border-radius:8px;margin-bottom:6px}
+.svc-typing{display:inline-flex;gap:4px;align-items:center;height:20px}
+.svc-typing i{width:6px;height:6px;border-radius:50%;background:var(--c-mute);animation:svcDot 1.1s infinite ease-in-out}
+.svc-typing i:nth-child(2){animation-delay:.15s}.svc-typing i:nth-child(3){animation-delay:.3s}
+@keyframes svcDot{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+
+.svc-chips{display:flex;flex-wrap:wrap;gap:7px;padding:2px 14px 10px}
+.svc-chips button{border:1px solid var(--c-line);background:#fff;color:var(--c-soft);border-radius:999px;padding:7px 12px;font:500 13px/1.2 inherit;font-family:inherit;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.svc-chips button:hover{border-color:var(--c-acc);color:var(--c-acc)}
+
+.svc-pic{display:none;align-items:center;gap:8px;margin:0 14px 8px;padding:6px 8px;border:1px solid var(--c-line);border-radius:10px;background:#fff;font-size:12.5px;color:var(--c-soft)}
+.svc-pic.on{display:flex}
+.svc-pic img{width:34px;height:34px;object-fit:cover;border-radius:6px}
+.svc-pic span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svc-pic button{border:0;background:none;color:var(--c-mute);cursor:pointer;font-size:18px;line-height:1;padding:2px 6px}
+
+.svc-form{display:flex;align-items:flex-end;gap:6px;margin:0 10px;padding:6px;border:1px solid var(--c-line);border-radius:14px;background:#fff}
+.svc-form:focus-within{border-color:var(--c-acc)}
+.svc-form textarea{flex:1;min-width:0;border:0;outline:0;resize:none;background:transparent;color:var(--c-ink);font:15px/1.45 inherit;font-family:inherit;padding:7px 4px;max-height:120px}
+.svc-form textarea::placeholder{color:var(--c-mute)}
+.svc-ic{flex:none;width:36px;height:36px;border:0;border-radius:10px;display:grid;place-items:center;cursor:pointer;background:transparent;color:var(--c-soft)}
+.svc-ic:hover{background:var(--c-bub);color:var(--c-ink)}
+.svc-ic svg{width:19px;height:19px}
+.svc-send{background:var(--c-ink);color:#fff}
+.svc-send:hover{background:#2d1a36;color:#fff}
+.svc-send:disabled{opacity:.4;cursor:default}
+
+.svc-foot{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 14px 12px;font-size:12.5px;color:var(--c-mute)}
+.svc-foot a{display:inline-flex;align-items:center;gap:6px;color:var(--c-soft);text-decoration:none;font-weight:500}
+.svc-foot a:hover{color:var(--c-ink)}
+.svc-foot svg{width:15px;height:15px}
+.svc-foot .wa svg{fill:#25d366}
+.svc-note{padding:0 16px 10px;text-align:center;font-size:11px;line-height:1.4;color:var(--c-mute)}
+.svc-note a{color:inherit}
+
+/* phones: full-screen sheet */
+@media (max-width:560px){
+  .svc-btn{height:48px;font-size:14px}
+  .svc-btn .svc-dot{width:32px;height:32px}
+  .svc-win{inset:0;width:100%;height:100%;border-radius:0;border:0}
+  .svc-form textarea{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.svc-btn,.svc-win{transition:none}.svc-typing i{animation:none}}
