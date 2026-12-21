@@ -63,12 +63,7 @@ body{background:#f5f4f7}
   /* service title sits on the soft lower edge of the clip */
   .r-head{margin:calc(var(--logo-top) + 22px + 100cqw * 1.07 - clamp(40px,5vh,58px)) 0 0}
   .r-org{margin-top:auto}
-  /* smooth switching: the opening column hides its clip at once; a closing column brings its
-     clip and title back only once it has nearly finished shrinking (flex runs .7s), so nothing
-     appears oversized or slides while the width changes */
-  .reel{transition:opacity .45s ease .5s}
-  .stage:hover .reel,.stage:focus-within .reel,.stage.on .reel{opacity:0;transition:opacity .16s ease}
-  .stage:not(:hover):not(:focus-within):not(.on) .rest{transition-delay:.45s}
+  .stage:hover .reel,.stage:focus-within .reel,.stage.on .reel{opacity:0}
   /* squeezed neighbours keep just the footage, title and company */
   .r-org,.r-rule,.r-list{transition:opacity .3s ease}
   .deck:hover>.stage:not(:hover) .r-org,.deck:hover>.stage:not(:hover) .r-rule,.deck:hover>.stage:not(:hover) .r-list,
@@ -79,8 +74,7 @@ body{background:#f5f4f7}
 @media (min-width:1101px){
   .deck.intent>.stage:hover:not(.on){flex:1 1 0;background:linear-gradient(180deg,rgba(183,124,219,.32),rgba(183,124,219,.08) 55%,rgba(183,124,219,.2))}
   .deck.intent>.stage:hover:not(.on) .glow{opacity:.5}
-  .deck.intent>.stage:hover:not(.on) .rest{opacity:1;transform:none;transition-delay:.45s}
-  .deck.intent>.stage:hover:not(.on) .reel{transition:opacity .45s ease .5s}
+  .deck.intent>.stage:hover:not(.on) .rest{opacity:1;transform:none}
   .deck.intent>.stage:hover:not(.on) .open{opacity:0;visibility:hidden;transition:opacity .26s ease,visibility 0s .26s}
   .deck.intent>.stage:hover:not(.on) .lg-fly{transform:none}
   .deck.intent>.stage:hover:not(.on) .reel{opacity:1}
@@ -98,4 +92,36 @@ body{background:#f5f4f7}
 @media (prefers-reduced-motion:reduce){
   .reel .ba{clip-path:inset(0 10% 0 0)}
   .reel .edge{left:90%}
+}
+
+/* ---------- column switching: one quick, confident motion (desktop) ----------
+   Width moves in .46s on a fast-out curve, so it is ~90% there in the first fifth of a second.
+   The closing column drops its content instantly; the opening column's content slides in
+   as the width lands; the closed column's clip and title return once it has settled. */
+@media (min-width:1101px){
+  .deck{--sw:.46s;--sx:cubic-bezier(.16,1,.3,1)}
+  .deck>.stage{transition:flex var(--sw) var(--sx),opacity .28s ease,filter .28s ease,background .3s ease}
+  .deck .lg-fly{transition:transform var(--sw) var(--sx)}
+  .deck .bar{transition:transform .38s var(--sx)}
+  .deck .glow{transition:opacity .3s ease}
+  /* closed state (also what a column returns to) */
+  .deck .open{opacity:0;visibility:hidden;transform:translateX(14px);transition:opacity .16s ease,transform 0s .16s,visibility 0s .16s}
+  .deck .rest{transition:opacity .22s ease .2s,transform .3s var(--sx) .2s}
+  .deck .reel{visibility:visible;transition:opacity .28s ease .2s,visibility 0s}
+  .deck .r-org,.deck .r-rule,.deck .r-list{transition:opacity .22s ease .2s}
+  /* open state */
+  .deck>.stage:hover .open,.deck>.stage:focus-within .open,.deck>.stage.on .open{opacity:1;visibility:visible;transform:none;
+    transition:opacity .3s ease .08s,transform .42s var(--sx) .06s,visibility 0s}
+  .deck>.stage:hover .rest,.deck>.stage:focus-within .rest,.deck>.stage.on .rest{transition:opacity .08s ease,transform .2s ease}
+  .deck>.stage:hover .reel,.deck>.stage:focus-within .reel,.deck>.stage.on .reel{visibility:hidden;transition:opacity .1s ease,visibility 0s .1s}
+  /* keep each part's layout and painting self-contained, so resizing a column costs less per frame */
+  .deck .open,.deck .reel{contain:layout paint}
+  /* a closed column the pointer is merely crossing keeps its normal look, without delays */
+  .deck.intent>.stage:hover:not(.on) .rest{transition:opacity .2s ease,transform .2s ease}
+  .deck.intent>.stage:hover:not(.on) .reel{visibility:visible;transition:opacity .2s ease}
+  .deck.intent>.stage:hover:not(.on) .open{opacity:0;visibility:hidden;transform:translateX(14px);transition:opacity .1s ease,transform 0s .1s,visibility 0s .1s}
+}
+@media (min-width:1101px) and (prefers-reduced-motion:reduce){
+  .deck{--sw:.01s}
+  .deck .open,.deck>.stage.on .open{transform:none}
 }

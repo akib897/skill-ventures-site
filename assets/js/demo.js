@@ -95,17 +95,22 @@
   var mq = window.matchMedia("(min-width:1101px) and (hover:hover) and (pointer:fine)");
   var stages = [].slice.call(deck.querySelectorAll(":scope > .stage"));
   var cur = -1, want = -1, tOpen = 0, tClose = 0;
-  var DWELL = 90, LEAVE = 220;
+  var DWELL = 55, LEAVE = 200;
 
   function clips(st, on) {
     [].slice.call(st.querySelectorAll(".wm video")).forEach(function (v) {
       if (on) { v.preload = "auto"; var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
     });
   }
+  var tClips = 0;
   function show(i) {
     if (i === cur) return;
     cur = i;
-    stages.forEach(function (s, n) { s.classList.toggle("on", n === i); clips(s, n === i); });
+    // switch the layout first; start the new column's clips once the motion has landed,
+    // so loading video never holds up the first frames of the switch
+    stages.forEach(function (s, n) { s.classList.toggle("on", n === i); if (n !== i) clips(s, false); });
+    clearTimeout(tClips);
+    if (i >= 0) tClips = setTimeout(function () { if (cur === i) clips(stages[i], true); }, 320);
     deck.classList.toggle("has-on", i >= 0);
   }
   function aim(i) {
