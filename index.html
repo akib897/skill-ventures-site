@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Analytics (GA4) with Consent Mode v2: off by default for UK/EEA/CH until the visitor accepts -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+try{var c=localStorage.getItem('sv-consent');if(c==='granted'||c==='denied')gtag('consent','update',{analytics_storage:c});}catch(e){}
+gtag('js',new Date());gtag('config','G-WSQC95EFKM');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WSQC95EFKM"></script>
 <title>Skill Ventures</title>
 <meta name="description" content="Skill Ventures is a group of six specialist organizations: Skill Graphics, Skill Videos, MVRK Studios, AULEEK, V2 Technologies and Plus Online Marketing — from image editing and video to VFX, visualization, software and digital growth.">
 
@@ -73,6 +82,7 @@
     <p>© <span id="year">2026</span> Skill Ventures</p>
     <p><a href="mailto:support@skill.ventures">support@skill.ventures</a></p>
     <p><a href="privacy-policy.html">Privacy Policy</a></p>
+    <p><a href="#" data-consent-open>Cookie settings</a></p>
   </div>
 </footer>
 
@@ -81,5 +91,6 @@
 <script src="assets/js/ventures.js?v=e1"></script>
 <script src="assets/js/demo.js?v=e4"></script>
 <!-- Chat assistant: add back later with chat.css + chat.js (see chatbot/README.md) -->
+<script src="assets/js/consent.js?v=g1" defer></script>
 </body>
 </html>
