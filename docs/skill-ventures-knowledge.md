@@ -17,7 +17,7 @@ One place for the facts about the group and all six companies. The website chatb
 | Legal entity | Skill Service LTD., registered in Bangladesh (from the privacy policy) ✅ |
 | Email | support@skill.ventures ✅ |
 | WhatsApp | +880 1723 099983 (wa.me/8801723099983) ✅ |
-| Careers / HR | hr@skill.ventures ⚠️ (published for Skill Graphics; confirm it covers the whole group) |
+| Careers / HR | hr@skill.ventures for Skill Graphics, Skill Videos and MVRK Studios ✅ (AULEEK, V2, Plus: their own contact) |
 | Social | LinkedIn linkedin.com/company/skill-ventures · Instagram & Facebook: skillventures.sv ✅ |
 
 **Offices** ✅
@@ -56,7 +56,7 @@ One place for the facts about the group and all six companies. The website chatb
 - **What:** Video editing for social media, podcasts, events, real estate, brand campaigns, commercials and corporate content, so brands and agencies scale video output without scaling their in-house team. ✅
 - **Services:** Video editing · colour grading · audio & sound design · motion graphics & AI ✅
 - **Figures:** any aspect ratio (16:9, 9:16, 1:1, 4:5) · 4 global studios · free test cut ✅
-- **Contact:** support@skill.ventures · WhatsApp +880 1723 099983 ⚠️ (no Skill Videos-specific email, phone or booking link found; send them if there is one)
+- **Contact:** same as Skill Graphics: support@skill.ventures · WhatsApp +880 1723 099983 ✅
 - **Source:** skill.ventures (the skillvideos.biz site had no further facts)
 
 ## 4. MVRK Studios — mvrk.tv
@@ -71,12 +71,12 @@ One place for the facts about the group and all six companies. The website chatb
 
 ## 5. AULEEK — auleek.com
 
-- **What:** 3D art outsourcing studio based in Bangladesh, serving clients worldwide. Started 2015 in visualization with Unity/Unreal; focused on games and animation since 2021. ✅
+- **What:** 3D art outsourcing studio, part of Skill Ventures, based in Bangladesh, serving clients worldwide. The bot describes AULEEK by what it does and its highlights (as on the website column): game assets, 3D character animation, rigging & mocap cleanup, arch viz · founded 2015 · 20 3D animators · Tesla Note on Amazon Prime. Started 2015 in visualization with Unity/Unreal; focused on games and animation since 2021. ✅
 - **Services:** 3D game asset development (props, environments, hard-surface, weapons, photogrammetry cleanup, Unreal Engine 5) · 3D character animation (20 animators; Maya, Blender, Unreal) · character rigging · mocap data cleanup · architectural & product visualization (in-house architects) · 3D virtual tours ✅
 - **Work:** Tesla Note (anime on Amazon Prime, mocap cleanup, with Studio Bokan) · Modus Games (mocap cleanup) · The Marble Temple, Boat Workshop Props (UE5) · Node Carabanchel, Midtown Bay, MG One Gulshan Avenue (visualization) ✅
 - **Contact:** hello@auleek.com · +88 01847 187 907 · "Get a quote" form on auleek.com (reply within one business day) ✅
 - **AULEEK's own offices (from auleek.com):** 50 Lake Circus Road, Kalabagan, Dhaka 1205 · Brossard, Quebec, Canada (+1 438 455 0217) · Aire-la-Ville, Geneva, Switzerland (+41 79 4127845). ⚠️ Not given to the bot; confirm if it should share them.
-- ⚠️ **Please check:** auleek.com's footer says *"Auleek is proudly supported by the Pandughar Group."* The bot does not mention this. Confirm how AULEEK should be described in relation to Skill Ventures.
+- ✅ No other parent or supporting group is mentioned by the bot.
 
 ## 6. V2 Technologies — v2.ltd
 
@@ -90,15 +90,15 @@ One place for the facts about the group and all six companies. The website chatb
 
 - **What:** The extended team for paid-ads groundwork. ✅
 - **Services:** Ad creative support (new concepts, winning-ad variations) · UGC management (creator sourcing, deals, briefs) · paid-ad operations (uploads, naming, pixels, A/B tests) ✅
-- **Figures:** first batch in 7 days · 5,000+ performance creatives ✅
-- ⚠️ **Please check: the cost claim contradicts itself on the site.** The column text says "at about **70% of the cost** of hiring in-house" (= 30% cheaper), while the stat says "**70% more affordable** than in-house" (= 70% cheaper). The bot only says "more affordable than hiring in-house" until you confirm which is right; then fix the website text too.
+- **Figures:** 70% more affordable than in-house · first batch in 7 days · 5,000+ performance creatives ✅
+- **Cost claim:** about **70% more affordable** than hiring in-house (≈70% less cost) ✅ (website column text corrected to match)
 - **Contact:** support@skill.ventures · WhatsApp +880 1723 099983 ⚠️ (plusonlinemarketing.com could not be reached from here; send Plus's own contact if it has one)
 
 ---
 
 ## 8. Rules the bot always follows
 
-- No prices, rates, ranges or discounts for any company. No turnaround promises (only exceptions: Plus's "first batch in 7 days", AULEEK's "reply within one business day").
+- No prices, rates, ranges or discounts for any company. No turnaround promises (only exceptions: Plus's "first batch in 7 days", AULEEK's "reply within one business day"). Plus's "70% more affordable than in-house" is a published comparison, not a price.
 - Says "part of Skill Ventures" / "a Skill Ventures company", never "a venture of Skill Ventures".
 - Never names clients beyond the published ones above; never confirms or denies other brands.
 - Never asks for passwords or card details; no project status, invoices or delivery answers. Those go to the team.

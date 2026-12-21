@@ -176,7 +176,7 @@ window.SV = {
       bg: "samples/pl_ads.mp4",
       service: "Digital Marketing",
       /* box content, as articulated in the galaxy (Universe) version */
-      line: "Your extended team for paid-ads groundwork. Plus builds and scales ad creative, sources and manages UGC creators, and runs the ad-account chores, at about 70% of the cost of hiring in-house.",
+      line: "Your extended team for paid-ads groundwork. Plus builds and scales ad creative, sources and manages UGC creators, and runs the ad-account chores, for about 70% less than hiring in-house.",
       svc: ["Ad Creative Support: new concepts and winning-ad variations", "UGC Management: creator sourcing, deals and briefs", "Paid Ad Operations: uploads, naming, pixels and A/B tests"],
       stats: [["70%", "more affordable than in-house"], ["7 days", "to your first batch"], ["5,000+", "performance creatives"]],
       work: [{"src": "samples/pl_ads.jpg", "mp4": "samples/pl_ads.mp4", "crop": "t", "cap": "Ad Creative Variations"}, {"src": "samples/pl_ugc.jpg", "mp4": "samples/pl_ugc.mp4", "crop": "t", "cap": "UGC Creators"}, {"src": "samples/pl_ops.jpg", "mp4": "samples/pl_ops.mp4", "crop": "t", "cap": "Paid Ad Operations"}, {"src": "samples/pl_hours.jpg", "mp4": "samples/pl_hours.mp4", "crop": "t", "cap": "Hours Saved"}],
