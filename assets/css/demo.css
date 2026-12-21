@@ -125,3 +125,20 @@ body{background:#f5f4f7}
   .deck{--sw:.01s}
   .deck .open,.deck>.stage.on .open{transform:none}
 }
+
+/* ---------- phones: all six cards fit on the first screen ----------
+   A closed card shows only its service and company; tapping it opens the full card
+   (services, stats, work) exactly as before. Card height is measured by ventures.js. */
+@media (max-width:640px){
+  /* the first screen is the headline plus the six cards, ending at the bottom edge;
+     offices and footer start below it */
+  .hero{min-height:100vh;min-height:100svh}
+  .hero-in{padding-top:84px;padding-bottom:16px}
+  .title{font-size:clamp(22px,6.6vw,30px)}
+  .deck{flex:1 1 auto;gap:6px;margin-top:18px}
+  .deck>.stage:not(.on){flex:1 1 0!important;height:auto;min-height:62px}
+  .stage:not(.on) .r-list{display:none}
+  .rest{gap:3px;padding:10px 44px 10px 20px}
+  .r-head{font-size:min(18px,calc((100cqw - 76px) / var(--rs,10)));margin:0}
+  .stage:not(.on) .dot{top:50%;margin-top:-4px}
+}
