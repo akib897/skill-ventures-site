@@ -1,0 +1,14 @@
+# Skill Ventures – skill.ventures (Hostinger, public_html)
+DirectoryIndex index.html
+Options -Indexes
+
+RewriteEngine On
+# Clean address for the privacy page
+RewriteRule ^privacy-policy/?$ privacy-policy.html [L]
+
+# Always fetch the latest pages; assets are versioned with ?v=
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
